@@ -1,0 +1,50 @@
+Retained 1,10,11
+Retained 1,10,12
+Retained 1,11,12
+Retained 2,5,8
+Retained 2,5,11
+Retained 2,6,10
+Retained 2,6,11
+Retained 2,8,10
+Retained 2,9,11
+Retained 2,10,11
+Retained 2,10,12
+Retained 2,11,12
+Retained 3,5,12
+Retained 3,6,9
+Retained 3,6,10
+Retained 3,8,10
+Retained 3,8,12
+Retained 3,9,12
+Retained 3,10,11
+Retained 3,10,12
+Retained 3,11,12
+Retained 4,10,11
+Retained 4,10,12
+Retained 4,11,12
+Retained 5,8,12
+Retained 5,9,11
+Retained 5,9,12
+Retained 5,10,11
+Retained 5,10,12
+Retained 5,11,12
+Retained 6,8,10
+Retained 6,9,11
+Retained 6,10,11
+Retained 6,10,12
+Retained 6,11,12
+Retained 7,10,11
+Retained 7,10,12
+Retained 7,11,12
+Retained 8,10,11
+Retained 8,10,12
+Retained 8,11,12
+Retained 9,10,11
+Retained 9,10,12
+Retained 9,11,12
+Retained 10,11,12
+All 220 cases at 339/100: 175 excluded, 45 retained.
+Verified ranges for 2,6,10 without fixing corners.
+Verified ranges for 2,9,11 without fixing corners.
+Verified ranges for 2,5,8 without fixing corners.
+Verified ranges for 2,5,11 without fixing corners.

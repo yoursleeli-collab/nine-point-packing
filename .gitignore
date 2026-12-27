@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.log
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/supplement/audit
+/supplement/audit.exe
+/supplement/new-audit.txt
+/supplement/Nine_Points_Thresholds.pdf
+/dist/
+.DS_Store
+Thumbs.db

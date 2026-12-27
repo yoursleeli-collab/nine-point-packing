@@ -1,0 +1,62 @@
+System from geometry: C1_3 C3_11 C3_12 C4_6 C6_10 C6_12 C7_9 C9_10 C9_11 C10_11 C10_12 C11_12 W1x W1y W3x W4y W4z W6y W7x W7z W9z M10x M11y M12z
++1x <= (3 + 1*sqrt(13)) using C1_3,C3_11,C7_9,C9_10,C10_11,W1y,W3x,W7x,W7z,W9z,M10x,M11y
+-1x <= 0 using W1x
++1y <= (3/2 + 1/2*sqrt(13)) using C1_3,C3_11,C7_9,C9_10,C10_11,W1x,W3x,W7x,W7z,W9z,M10x,M11y
+-1y <= 0 using W1y
++1z <= 0 using W1x,W1y
+-1z <= (3 + 1*sqrt(13)) using C1_3,C3_11,C7_9,C9_10,C10_11,W1y,W3x,W7x,W7z,W9z,M10x,M11y
++3x <= (13/9 + 5/9*sqrt(13)) using C1_3,C3_12,C4_6,C6_12,W1x,W1y,W4y,W4z,W6y
+-3x <= 0 using W3x
++3y <= (1/2 + 1/2*sqrt(13)) using C3_11,C7_9,C9_10,C10_11,W3x,W7x,W7z,W9z,M10x,M11y
+-3y <= (31/18 + 5/18*sqrt(13)) using C1_3,C3_12,C4_6,C6_12,W1x,W1y,W4y,W4z,W6y
++3z <= 1 using C1_3,W1x,W1y,W3x
+-3z <= (5/8 + 13/24*sqrt(13)) using C3_11,C3_12,C4_6,C6_12,C7_9,C9_10,C10_11,W4y,W4z,W6y,W7x,W7z,W9z,M10x,M11y
++4x <= 0 using W4y,W4z
+-4x <= (3 + 1*sqrt(13)) using C1_3,C3_12,C4_6,C6_12,W1x,W1y,W3x,W4z,W6y
++4y <= (3 + 1*sqrt(13)) using C1_3,C3_12,C4_6,C6_12,W1x,W1y,W3x,W4z,W6y
+-4y <= 0 using W4y
++4z <= (3/2 + 1/2*sqrt(13)) using C1_3,C3_12,C4_6,C6_12,W1x,W1y,W3x,W4y,W6y
+-4z <= 0 using W4z
++6x <= 1 using C4_6,W4y,W4z,W6y
+-6x <= (5/8 + 13/24*sqrt(13)) using C1_3,C3_12,C6_10,C6_12,C7_9,C9_10,W1x,W1y,W3x,W7x,W7z,W9z
++6y <= (13/9 + 5/9*sqrt(13)) using C4_6,C6_10,C7_9,C9_10,W4y,W4z,W7x,W7z,W9z
+-6y <= 0 using W6y
++6z <= (1/2 + 1/2*sqrt(13)) using C1_3,C3_12,C6_12,W1x,W1y,W3x,W6y
+-6z <= (31/18 + 5/18*sqrt(13)) using C4_6,C6_10,C7_9,C9_10,W4y,W4z,W7x,W7z,W9z
++7x <= (3/2 + 1/2*sqrt(13)) using C4_6,C6_10,C7_9,C9_10,W4y,W4z,W6y,W7z,W9z
+-7x <= 0 using W7x
++7y <= 0 using W7x,W7z
+-7y <= (3 + 1*sqrt(13)) using C4_6,C6_10,C7_9,C9_10,W4y,W4z,W6y,W7x,W9z
++7z <= (3 + 1*sqrt(13)) using C4_6,C6_10,C7_9,C9_10,W4y,W4z,W6y,W7x,W9z
+-7z <= 0 using W7z
++9x <= (1/2 + 1/2*sqrt(13)) using C4_6,C6_10,C9_10,W4y,W4z,W6y,W9z
+-9x <= (31/18 + 5/18*sqrt(13)) using C1_3,C3_11,C7_9,C9_11,W1x,W1y,W3x,W7x,W7z
++9y <= 1 using C7_9,W7x,W7z,W9z
+-9y <= (5/8 + 13/24*sqrt(13)) using C1_3,C3_11,C4_6,C6_10,C9_10,C9_11,W1x,W1y,W3x,W4y,W4z,W6y
++9z <= (13/9 + 5/9*sqrt(13)) using C1_3,C3_11,C7_9,C9_11,W1x,W1y,W3x,W7x,W7z
+-9z <= 0 using W9z
++10x <= 0 using M10x
+-10x <= (13/8 + 13/24*sqrt(13)) using C1_3,C3_11,C7_9,C9_10,C10_11,W1x,W1y,W3x,W7x,W7z,W9z,M11y
++10y <= (1/2 + 1/2*sqrt(13)) using C7_9,C9_10,W7x,W7z,W9z,M10x
+-10y <= (-1/2 + 1/2*sqrt(13)) using C4_6,C6_10,C6_12,C10_12,W4y,W4z,W6y,M12z
++10z <= (-1/2 + 7/12*sqrt(13)) using C1_3,C3_11,C4_6,C6_12,C10_11,C10_12,W1x,W1y,W3x,W4y,W4z,W6y,M11y,M12z
+-10z <= (1/2 + 1/2*sqrt(13)) using C7_9,C9_10,W7x,W7z,W9z,M10x
++11x <= (-1/2 + 7/12*sqrt(13)) using C1_3,C3_11,C7_9,C9_10,C10_11,W1x,W1y,W3x,W7x,W7z,W9z,M10x
+-11x <= (1/2 + 1/2*sqrt(13)) using C1_3,C3_11,W1x,W1y,W3x,M11y
++11y <= 0 using M11y
+-11y <= (13/8 + 13/24*sqrt(13)) using C1_3,C3_11,C7_9,C9_10,C10_11,W1x,W1y,W3x,W7x,W7z,W9z,M10x
++11z <= (1/2 + 1/2*sqrt(13)) using C1_3,C3_11,W1x,W1y,W3x,M11y
+-11z <= (-1/2 + 1/2*sqrt(13)) using C7_9,C9_10,C10_11,W7x,W7z,W9z,M10x,M11y
++12x <= (1/2 + 1/2*sqrt(13)) using C4_6,C6_12,W4y,W4z,W6y,M12z
+-12x <= (-1/2 + 1/2*sqrt(13)) using C1_3,C3_11,C3_12,C11_12,W1x,W1y,W3x,M11y
++12y <= (-1/2 + 7/12*sqrt(13)) using C1_3,C3_11,C7_9,C9_10,C10_12,C11_12,W1x,W1y,W3x,W7x,W7z,W9z,M10x,M11y
+-12y <= (1/2 + 1/2*sqrt(13)) using C4_6,C6_12,W4y,W4z,W6y,M12z
++12z <= 0 using M12z
+-12z <= (13/8 + 13/24*sqrt(13)) using C4_6,C6_12,C7_9,C9_10,C10_12,W4y,W4z,W6y,W7x,W7z,W9z,M10x
+Class (1, 4, 7) largest certified RHS (3 + 1*sqrt(13))
+Class (3, 6, 9) largest certified RHS (13/9 + 5/9*sqrt(13))
+Class (11, 12, 10) largest certified RHS (13/8 + 13/24*sqrt(13))
+PASS all 54 signed coordinate upper bounds. No optimizer required.
+PASS identities, projection signs, numerical bounds and both bootstrap steps.
+PASS the linear bound 2c is attained by a feasible tangent at vertex 1.
+PASS additional rational estimates.

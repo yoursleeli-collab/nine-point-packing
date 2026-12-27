@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the preprint for the mathematical results. When using the verification code, also identify the version of the supplement."
+type: software
+title: "Computational supplement to Sharp Occupancy Thresholds and Asymptotic Stability for Nine Separated Points in an Equilateral Triangle"
+version: "1.0.0"
+authors:
+  - family-names: Li
+    given-names: Daxing
+    affiliation: "Department of Mathematics, Western University, London, Ontario, Canada"
+keywords:
+  - circle packing
+  - discrete geometry
+  - equilateral triangle
+  - extremal configurations
+  - quantitative stability
+  - computer-assisted proof
+preferred-citation:
+  type: unpublished
+  title: "Sharp Occupancy Thresholds and Asymptotic Stability for Nine Separated Points in an Equilateral Triangle"
+  authors:
+    - family-names: Li
+      given-names: Daxing
+      affiliation: "Department of Mathematics, Western University, London, Ontario, Canada"
+  year: 2026
+  version: "1.0.0"
+  notes: "Preprint, 27 December 2026"
