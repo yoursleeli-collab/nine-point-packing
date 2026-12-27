@@ -2,9 +2,11 @@
 
 **Daxing Li** · Department of Mathematics, Western University, London, Ontario, Canada
 
-Preprint v1.0.0 · 27 December 2026
+Preprint v1.1.0 · 27 December 2026 · [First release (v1.0.0)](https://github.com/yoursleeli-collab/nine-point-packing/releases/tag/v1.0.0)
 
 [Read the paper](Nine_Points_Thresholds.pdf) · [LaTeX source](supplement/Nine_Points_Thresholds.tex) · [Computational supplement](supplement/README.md) · [Citation](CITATION.cff)
+
+This revision uses the AMS article format. All three theorems are stated in Section 1. The lower-bound construction remains in Section 8.3. Appendices A and B describe the verification method and record the finite calculations.
 
 How large must an equilateral triangle be for nine points, each pair at least one unit apart, to have three points in the central triangle? The central **medial triangle** joins the three side midpoints and includes its boundary. All nine points are free to move.
 
@@ -23,7 +25,13 @@ $$
 \qquad (0\le\varepsilon\le 3.303-c).
 $$
 
-The ratio $S(c+\varepsilon)/\varepsilon$ tends to **2** from above. The best linear bound on the entire interval remains open.
+The ratio $S(c+\varepsilon)/\varepsilon$ tends to **2** from above. Corollary 9.1 uses semialgebraic projection to show that the second-order coefficient exists.
+
+$$
+S(c+\varepsilon)=2\varepsilon+\beta\varepsilon^2+o(\varepsilon^2),\qquad 3\leq\beta\leq54.
+$$
+
+The exact value of $\beta$ and the best linear bound on the entire interval remain open.
 
 ## Reproduce the calculations
 
@@ -44,7 +52,7 @@ The final line should read `PASS the complete computational supplement`. To use 
 
 Survival of a cell is a necessary condition. The constructions establish existence. The geometric reductions, endpoint inequalities and limiting argument appear in the paper. This computer-assisted proof has no claimed proof-assistant formalization.
 
-The [supplement instructions](supplement/README.md) describe the individual checks and the two pdfLaTeX passes needed to rebuild the paper. The [verification workflow](.github/workflows/verify.yml) checks file integrity and runs the suite on pushes, pull requests and manual dispatches.
+The [supplement instructions](supplement/README.md) describe the checks and how to rebuild the paper with pdfLaTeX. The [verification workflow](.github/workflows/verify.yml) checks file integrity and runs the suite on pushes, pull requests and manual dispatches.
 
 ## Release files
 
@@ -52,6 +60,6 @@ Run `python3 tools/package.py` to copy the included PDF and package the verified
 
 ## Citation and disclosure
 
-Daxing Li (2026). *Sharp Occupancy Thresholds and Asymptotic Stability for Nine Separated Points in an Equilateral Triangle*. Preprint, version 1.0.0. Please identify the supplement version when citing the calculations.
+Daxing Li (2026). *Sharp Occupancy Thresholds and Asymptotic Stability for Nine Separated Points in an Equilateral Triangle*. Preprint, version 1.1.0. Please identify the supplement version when citing the calculations.
 
-OpenAI’s ChatGPT assisted with mathematical exploration, proof development, the sharpness construction, programming, testing, literature searches and writing. The author is responsible for the claims, code and references. See the disclosure on page 15.
+OpenAI’s ChatGPT assisted with mathematical exploration, proof development, the sharpness construction, programming, testing, literature searches and writing. The author is responsible for the claims, code and references. See the disclosure immediately before the references in the paper.

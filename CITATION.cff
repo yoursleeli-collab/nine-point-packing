@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite the preprint for the mathematical results. When using the verification code, also identify the version of the supplement."
 type: software
+repository-code: "https://github.com/yoursleeli-collab/nine-point-packing"
 title: "Computational supplement to Sharp Occupancy Thresholds and Asymptotic Stability for Nine Separated Points in an Equilateral Triangle"
-version: "1.0.0"
+version: "1.1.0"
 authors:
   - family-names: Li
     given-names: Daxing
@@ -22,5 +23,6 @@ preferred-citation:
       given-names: Daxing
       affiliation: "Department of Mathematics, Western University, London, Ontario, Canada"
   year: 2026
-  version: "1.0.0"
+  version: "1.1.0"
+  url: "https://github.com/yoursleeli-collab/nine-point-packing"
   notes: "Preprint, 27 December 2026"

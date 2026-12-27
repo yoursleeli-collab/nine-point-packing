@@ -1,4 +1,4 @@
-"""Independent rational endpoint checks for sections 4.1 and 8, Lemma 1.
+"""Independent rational endpoint checks for sections 4.1 and 8, Lemma 8.1.
 These are supporting calculations. The monotonicity arguments are in the paper.
 """
 from fractions import Fraction as F
@@ -37,7 +37,7 @@ def main():
     require(W**2<12*F('.955')**2 and 12*eta<1,'corner radius')
     require(24*eta < (1-F('.955'))*F('.12') and 24<28*(1-F('.12')),'corner recovery')
     require(28*F('.902')+1/L<26,'chosen matching')
-    print('PASS Lemma 1 scalar bounds and chosen matching constant 26')
+    print('PASS Lemma 8.1 scalar bounds and chosen matching constant 26')
 
 if __name__=='__main__':
     main()

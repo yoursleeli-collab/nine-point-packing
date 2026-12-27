@@ -1,41 +1,44 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[letterpaper,top=0.97in,bottom=0.93in,left=1.02in,right=1.02in,headheight=22pt,headsep=16pt]{geometry}
+% Daxing Li, preprint v1.1.0. Typeset this file with pdfLaTeX until references settle.
+\documentclass[11pt,letterpaper,reqno]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,tikz,microtype,fancyhdr}
-\usepackage[colorlinks=true,linkcolor=tealref,citecolor=tealref,urlcolor=tealref]{hyperref}
-\definecolor{tealref}{HTML}{006561}
-\definecolor{ink}{HTML}{193447}
-\definecolor{med}{HTML}{DCF0ED}
-\definecolor{rust}{HTML}{A43B22}
-\definecolor{rulecolor}{HTML}{6F999A}
-\hypersetup{pdfauthor={Daxing Li},pdfkeywords={Circle packing, discrete geometry, equilateral triangle, extremal configurations, quantitative stability, computer-assisted proof},pdftitle={Sharp Occupancy Thresholds and Asymptotic Stability for Nine Separated Points in an Equilateral Triangle},pdfsubject={A computer-assisted classification via twelve kites}}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\color{tealref}\sffamily\footnotesize DISCRETE GEOMETRY\quad / \quad PACKINGS}
-\fancyhead[R]{\color{ink}\sffamily\footnotesize NINE SEPARATED POINTS}
-\fancyfoot[L]{\sffamily\footnotesize\color{ink}Medial occupancy and sharp stability in an equilateral triangle}
-\fancyfoot[R]{\sffamily\small\color{tealref}\textbf{\thepage}}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height 0.5pt\hfill}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{4.6pt plus .8pt minus .8pt}
-\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
-\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
-\setlength{\abovedisplayshortskip}{3pt}
-\setlength{\belowdisplayshortskip}{4pt}
-\raggedbottom
-\newcommand{\sect}[2]{\par\phantomsection\hypertarget{part-#1}{}\pdfbookmark[1]{#1\space #2}{sec#1}\noindent{\Large\bfseries\color{ink}\textcolor{tealref}{#1}\enspace #2}\par\smallskip}
-\newcommand{\shead}[1]{\par\smallskip{\sffamily\bfseries\color{tealref}#1}\par\nobreak}
-\newcommand{\Sec}[1]{\hyperlink{part-#1}{Section~#1}}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.80in,centering,headsep=16pt]{geometry}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Daxing Li},
+ pdftitle={Sharp Occupancy Thresholds and Asymptotic Stability for Nine Separated Points in an Equilateral Triangle},
+ pdfsubject={Discrete geometry, preprint v1.1.0},
+ pdfkeywords={Circle packing, discrete geometry, equilateral triangle, extremal configurations, quantitative stability, computer-assisted proof}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Sec}[1]{Section~\ref{sec:#1}}
+\newcommand{\Lem}[1]{Lemma~\ref{lem:#1}}
+\newcommand{\Thm}[1]{Theorem~\ref{thm:#1}}
+\newcommand{\Tab}[1]{Table~\ref{tab:#1}}
+\newcommand{\Fig}[1]{Figure~\ref{fig:#1}}
+\newcommand{\App}[1]{Appendix~\ref{app:#1}}
+\newcommand{\Prop}[1]{Proposition~\ref{prop:#1}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\norm}[1]{\lVert #1\rVert}
-\newcommand{\AuthorLine}{\textbf{Daxing Li}\hfill{\footnotesize\sffamily\color{tealref}Preprint v1.0.0\enspace $\cdot$\enspace 27 December 2026}\\[-1pt]
-{\small Department of Mathematics, Western University, London, Ontario, Canada}}
 \newcommand{\ka}{\mathcal A}
 \newcommand{\kb}{\mathcal B}
 \newcommand{\kc}{\mathcal C}
 \newcommand{\kd}{\mathcal D}
 \newcommand{\M}{M_w}
 \newcommand{\Tw}{T_w}
+\newcommand{\Pw}{\mathcal P_w}
+\definecolor{tealref}{HTML}{006561}
+\definecolor{ink}{HTML}{193447}
+\definecolor{med}{HTML}{DCF0ED}
+\definecolor{rust}{HTML}{A43B22}
+\definecolor{rulecolor}{HTML}{527F80}
 \newcommand{\point}[3]{\filldraw[draw=white,line width=.35pt,fill=#1] (#2,#3) circle[radius=2.55pt];}
 \newcommand{\smalltriangle}[2]{%
 \begin{tikzpicture}[x={(1.23cm,0cm)},y={(.615cm,1.065211cm)},line cap=round,line join=round]
@@ -45,37 +48,117 @@
 \draw[tealref,semithick] (\Hh,0)--(0,\Hh)--(\Hh,\Hh)--cycle;
 #2
 \end{tikzpicture}}
+\raggedbottom
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.12}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=8000
+\clubpenalty=8000
+
+% Keep the AMS headings and theorem styles. Put the affiliation with the byline.
+\makeatletter
+\renewcommand{\@settitle}{\begin{center}\Large\bfseries\@title\par\end{center}}
+\renewcommand{\@setauthors}{%
+  \begin{center}
+    \vspace{4pt}\normalsize\scshape\authors\par
+    \vspace{3pt}\normalfont\small\institution\par
+  \end{center}}
+\makeatother
+\newcommand{\institution}{Department of Mathematics, Western University, London, Ontario, Canada}
+
+\title[Occupancy and stability for nine separated points]{Sharp Occupancy Thresholds and Asymptotic Stability\\
+for Nine Separated Points in an Equilateral Triangle}
+\author[Daxing Li]{Daxing Li}
+\date{December 27, 2026}
+\keywords{Circle packing, discrete geometry, equilateral triangle, extremal configurations, quantitative stability, computer-assisted proof}
 \begin{document}
-\begingroup
-\setlength{\parskip}{3.6pt}
-\pdfbookmark[1]{1 The geometric question}{sec1}
-{\color{ink}\fontsize{16.5}{20}\selectfont\bfseries Sharp Occupancy Thresholds and Asymptotic Stability\\for Nine Separated Points in an Equilateral Triangle\par}
-\smallskip
-{\color{ink}\AuthorLine\par}
-\smallskip
-\textbf{Abstract.}
-For nine unit-separated points in an equilateral triangle, the least side lengths allowing two or three points in the closed medial triangle are $2+2/\sqrt3$ and $c=(3+\sqrt{13})/2$, respectively. At $c$ the packing with three medial points is unique up to symmetry. Among packings with three medial points at side $c+\eps$, the largest matching distance to the dilated extremizer is $2\eps+O(\eps^2)$ as $\eps\downarrow0$. We classify the occupied sets of a twelve-kite partition for $3\le w\le3.39$ by exact computation and geometric inequalities. A cubic transition changes the possible assignments while the maximum medial count stays at two.
+\begin{abstract}
+We determine, for each $0\le k\le9$, the least side length of an equilateral
+triangle containing nine unit-separated points of which at least $k$ lie in
+the closed medial triangle. The thresholds for two and three medial points
+are $2+2/\sqrt3$ and $c=(3+\sqrt{13})/2$, respectively. At $c$ the
+configuration with three medial points is unique up to symmetry.
+At side $c+\eps$, the largest bottleneck matching distance from such a
+packing to the dilated extremizer, modulo triangle symmetries, is
+$2\eps+O(\eps^2)$ as $\eps\downarrow0$. We give explicit two-sided bounds
+and a family realizing the sharp first-order coefficient. The proof
+classifies assignments to twelve closed kites through side $3.39$ by
+exact subdivision and geometric inequalities. One transition, at a root of a
+cubic, changes the possible assignments without changing the
+maximum medial occupancy.
+\end{abstract}
+\maketitle
 
-{\small\textbf{Keywords.} Circle packing, discrete geometry, equilateral triangle, extremal configurations, quantitative stability, computer-assisted proof.\par}
+\section{Introduction}\label{sec:intro}
 
-\shead{1\quad The geometric question}
-Let $\Tw$ be a closed equilateral triangle of side $w$. Its three side midpoints span the closed medial triangle $\M$. A packing is a set $P\subseteq\Tw$ of nine points with pairwise distances at least one. No condition is imposed on contact with the sides. Define
+The classical packing problem asks for the least side length of an
+equilateral triangle containing a given number of unit-separated points.
+For nine points the minimum is $3$
+\cite[\S2.4]{melissen}. Of the ten sites of the triangular array at this
+side length, only the centroid lies in the closed triangle spanned by the
+three side midpoints. Deleting one site and dilating the remaining nine
+therefore never produces two central points. We ask how much the
+side must increase to admit a second or a third point in the central
+triangle, and how much freedom remains just above the third threshold.
+
+\subsection{Background and related work}
+Melissen's classification at side $3$ \cite{melissen} gives the
+nine-point configurations obtained by deleting a site from this array.
+Graham and Lubachevsky \cite{gl} study changes in optimal separation
+as the number of points varies. Tedeschi \cite{tedeschi} considers
+thirteen points with a point prescribed at one of two locations.
+Here all nine points are free, and the constraint specifies only
+how many lie in a closed region that scales with the container.
+
+The distinction between a prescribed site and a prescribed count
+also affects stability. The three central points of our extremizer
+are on the boundary of the medial triangle. Removing the occupancy
+constraint permits motions at the critical side length itself.
+We measure the largest displacement allowed when the constraint is
+retained and the container grows. The contact inequalities of
+rigidity theory \cite{bbc,connelly,htg} enter only after we have
+identified which sites must be matched. \Sec{discussion} compares
+the resulting bound with related stability estimates.
+
+\subsection{Main results}
+Let $\Tw$ be a closed equilateral triangle of side $w>0$ and
+$\M$ the closed triangle spanned by its side midpoints.
+
+\begin{definition}\label{def:packing}
+A \emph{packing} is a set $P\subseteq\Tw$ of nine points satisfying
+$\norm{p-q}\ge1$ for distinct $p,q\in P$. Write $\Pw$ for the family of
+these packings. The \emph{medial occupancy} is $m_w(P)=|P\cap\M|$.
+For $k\in\{0,\ldots,9\}$ set
+\begin{equation}\label{eq:threshold}
+ W_k=\min\{w>0:\text{ there is a }P\in\Pw\text{ with }m_w(P)\ge k\}.
+\end{equation}
+\end{definition}
+
+The minimum exists. For example, the medial triangle at $w=6$ contains
+a side-$3$ array. After rescaling to a fixed triangle, the admissible
+conditions on nine ordered points and $3\le w\le6$ are closed.
+In particular, the occupancy condition is a finite union over choices
+of $k$ indices. Projection of this compact set onto the side coordinate
+gives the assertion.
+
+\begin{theorem}[Medial occupancy]\label{thm:occ}
+The thresholds in \eqref{eq:threshold} are
 \[
-  W_k=\min\{w:\ \text{some packing }P\text{ satisfies } |P\cap\M|\ge k\}.
+\begin{array}{c|cccccccc}
+ k&0,1&2&3&4&5,6&7&8&9\\[3pt]\hline
+ \rule{0pt}{15pt}W_k &3&2+\frac{2}{\sqrt3}&\frac{3+\sqrt{13}}2&
+ 2\sqrt3&4&2+2\sqrt3&2+\frac{2\sqrt{33}}3&6 .
+\end{array}
 \]
-The minimum side for nine points is $3$ \cite[Sec.~2.4]{melissen}. We ask how many can lie in $\M$ as $w$ increases.
+For every $k$ there is a packing of occupancy exactly $k$ at $W_k$.
+At $W_3$ the packing of occupancy at least three is unique up to a
+symmetry of the triangle.
+\end{theorem}
 
-\textbf{Theorem 1 (medial occupancy).}
-The following values are exact. In every column a packing with \emph{exactly} $k$ medial points exists at $W_k$. At $W_3$, the packing with at least three points in $M_{W_3}$ is unique up to triangle symmetry.
-\begin{center}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
-\toprule
-$k$ & $0,1$ & $2$ & $3$ & $4$ & $5,6$ & $7$ & $8$ & $9$\\
-\midrule
-$W_k$ & $3$ & $2+\frac{2}{\sqrt{3}}$ & $\frac{3+\sqrt{13}}2$ & $2\sqrt{3}$ & $4$ & $2+2\sqrt{3}$ & $2+\frac{2\sqrt{33}}{3}$ & $6$\\
-\bottomrule
-\end{tabular*}\par\medskip
+\begin{figure}[htbp]
+\centering
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}
 \smalltriangle{3}{
 \foreach \x/\y in {0/0,1/0,2/0,3/0,0/1,2/1,0/2,1/2} {\point{ink}{\x}{\y}}
@@ -91,29 +174,130 @@ $W_k$ & $3$ & $2+\frac{2}{\sqrt{3}}$ & $\frac{3+\sqrt{13}}2$ & $2\sqrt{3}$ & $4$
 \\[2pt]
 \small $W_1=3$ & \small $W_2\approx3.154701$ & \small $W_3\approx3.302776$
 \end{tabular*}
-\end{center}
-{\small\textbf{Figure 1.} Each red point lies in the shaded closed triangle. At the onset of two points one is a side midpoint. At the onset of three all three lie on the medial boundary.}
+\caption{Packings at the first three positive occupancy thresholds.
+Red dots lie in the shaded closed triangle. At $W_2$ a side midpoint counts. At $W_3$ all
+three medial points lie on the boundary.}\label{fig:occ}
+\end{figure}
 
-To our knowledge, the exact first-order stability coefficient for nine unit-separated points with at least three points in the closed medial triangle has not previously been determined. We show that it equals $2$ when the perturbation is measured by the excess side length and the error by optimal maximum matching distance to the dilated extremizer. We also give an attaining family to first order and explicit quadratic bounds.
+To distinguish arrangements with the same occupancy, join the side
+midpoints and divide each of the four resulting triangles into three
+kites by joining its centroid to its side midpoints. For $w<2\sqrt3$
+each of the twelve closed kites has diameter less than one. Assign
+each point to any one kite containing it. We call the three unused
+labels a \emph{pattern}. We count every possible choice on shared
+boundaries. \Sec{coords} specifies the labels.
 
+Put
+\begin{equation}\label{eq:abc}
+ a=2+\frac2{\sqrt3},\qquad c=\frac{3+\sqrt{13}}2,\qquad
+ f(X)=7X^3-37X^2+57X-36 .
+\end{equation}
+Let $b$ be the unique zero of $f$ in $(3.2821,3.2822)$. The signs
+at the endpoints are negative and positive, respectively, and $f'>0$
+there and throughout the interval. Thus $3<a<b<c<3.39$.
 
-
-\newpage
-\endgroup
-\sect{2}{The twelve-kite classification}
-Use unit coordinate axes meeting at $60^\circ$. Write $z=w-x-y$. Then
+\begin{theorem}[Classification of patterns]\label{thm:patterns}
+For $3\le w\le3.39$, a pattern occurs if and only if its orbit under
+the symmetries of $\Tw$ appears in \Tab{orbits} and the first side
+in that row is at most $w$. The numbers of patterns and orbits are
 \[
- T_w=\{(x,y):x,y,z\ge0\},\quad M_w=\{p\in T_w:\max(x,y,z)\le w/2\},
- \quad Q(x,y)=x^2+xy+y^2
+\begin{array}{l|cccc}
+ w &[3,a)&[a,b)&[b,c)&[c,3.39]\\ \hline
+ \text{\upshape Patterns} &28&34&37&45\\
+ \text{\upshape Orbits} &6&7&8&10 .
+\end{array}
 \]
-with $Q$ the squared norm. The six permutations of $(x,y,z)$ are the full symmetry group of $\Tw$. Join the midpoints of $\Tw$. In each of the four smaller triangles join its centroid to its three side midpoints, as in Graham's three-piece construction \cite[Fig.~4]{graham}. This gives twelve closed kites, each of diameter $w/(2\sqrt3)$. The diameter follows by checking the six vertex pairs and using convexity. It is less than one for $w<2\sqrt3$.
+\end{theorem}
 
-For $w<2\sqrt3$, assign each point to any one containing kite. Each label is used at most once. We call the set of three unused labels a \emph{pattern}. A point on a shared edge or vertex can admit several choices. The same packing can realize several patterns. We represent an orbit by its lexicographically least increasing triple.
+In particular, a new orbit appears at $b=3.28218333\ldots$ while the
+maximum occupancy remains two. The right endpoint $3.39$ is the
+extent of the finite exclusion. We make no claim of a transition there.
 
-\begin{center}
-\begin{minipage}[c]{.425\linewidth}
+\begin{definition}[Matching distance]\label{def:match}
+Fix an extremizer $P^*$ at $W_3=c$ and identify $T_c$ with $T_w$
+by the dilation $H_w$ of ratio $w/c$ about a common vertex.
+For $w\ge c$ define
+\begin{align}
+ d_w(P)&=\min_{\sigma,\pi}\max_{s\in P^*}
+    \norm{\pi(s)-\sigma(H_w(s))},\label{eq:matching}\\
+ S(w)&=\max\{d_w(P):P\in\Pw,\ m_w(P)\ge3\}.\label{eq:modulus}
+\end{align}
+Here $\sigma$ ranges over the six symmetries of $\Tw$ and $\pi$ over
+all bijections from $P^*$ to $P$.
+\end{definition}
+
+The feasible set in \eqref{eq:modulus} contains $H_w(P^*)$ and is
+compact in ordered coordinates. The objective is continuous as a
+finite minimum of maxima of continuous functions. In particular,
+the maximum is attained. By \Thm{occ} the choice of $P^*$ is immaterial.
+
+\begin{theorem}[Sharp asymptotic stability]\label{thm:stability}
+For $0\le\eps\le3.303-c$,
+\begin{equation}\label{eq:main}
+ 2\eps+3\eps^2\ \le\ S(c+\eps)\ \le\ 2\eps+54\eps^2.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:limit}
+ \lim_{\eps\downarrow0}\frac{S(c+\eps)}{\eps}=2 .
+\end{equation}
+For every positive $\eps$ in this interval there is a packing of
+occupancy three with $d_{c+\eps}(P)>2\eps$.
+\end{theorem}
+
+To our knowledge, the first-order coefficient in \eqref{eq:limit}
+has not previously been determined for nine free points subject to this
+medial occupancy constraint. Its value depends on using excess side length
+as the parameter and matching to the dilated extremizer. The lower
+bound in \eqref{eq:main} shows why a sharp asymptotic coefficient need
+not give a valid linear upper bound on any interval of positive length.
+
+\subsection{Outline of the proof}
+Sections~\ref{sec:coords} and~\ref{sec:construction} give the
+partition and realizations. Sections~\ref{sec:geom} and~\ref{sec:finite}
+reduce the problem to four localized orbits. \Sec{endpoints} rules
+out strict separation at their proposed first sides, completing
+\Thm{patterns}. \Sec{occupancy} deduces \Thm{occ} by assigning boundary
+points to medial kites first. In \Sec{stability} we use this assignment to
+control a matching, sharpen the estimate by summing contact inequalities,
+and construct a family with a moving corner. Appendices~\ref{app:verify}
+and~\ref{app:data} give the exact arithmetic and finite data.
+
+\section{Coordinates and the twelve-kite partition}\label{sec:coords}
+
+Use unit axes meeting at $60^\circ$, with origin at one vertex.
+For a point $(x,y)$ put $z=w-x-y$. Then
+\begin{equation}\label{eq:triangle}
+ T_w=\{(x,y):x,y,z\ge0\},\qquad
+ M_w=\{p\in T_w:\max(x,y,z)\le w/2\}.
+\end{equation}
+The dihedral group acts by permuting the three coordinates. For a
+difference vector $(u,v)$ the third coordinate is $-u-v$ and the
+squared Euclidean length is
+\begin{equation}\label{eq:q}
+ Q(u,v)=u^2+uv+v^2=\tfrac12\bigl(u^2+v^2+(u+v)^2\bigr).
+\end{equation}
+We use $|p-q|$ for Euclidean distance and $\norm{\cdot}$ for this norm.
+
+\begin{definition}[Kites and assignments]\label{def:kites}
+Write $O=(0,0)$, $B=(w,0)$, $C=(0,w)$, and let $D,E,F$ be the
+midpoints of $OB,OC,BC$, respectively. Consider the ordered triples
+\[
+ (O,D,E),\qquad (B,F,D),\qquad (C,E,F),\qquad (F,E,D).
+\]
+For each triangle, in the indicated order of its vertices, take
+the convex hull of the vertex, the two incident side midpoints and
+the centroid. Number these kites $K_1,\ldots,K_{12}$ successively.
+An assignment specifies a containing kite for each point of a packing.
+For $w<2\sqrt3$ its pattern is the increasing triple of unused indices.
+Write $P_i=(x_i,y_i)$ and $z_i=w-x_i-y_i$ for the point assigned
+to a used label $i$. An orbit is represented by its lexicographically
+least triple. Its \emph{first side} is the smallest side length at
+which a member of the orbit is realized.
+\end{definition}
+
+\begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x={(.462cm,0cm)},y={(.231cm,.400104cm)},line join=round]
+\begin{tikzpicture}[x={(.532cm,0cm)},y={(.266cm,.460726cm)},line join=round]
 \fill[med] (0,6)--(6,6)--(6,0)--cycle;
 \foreach \x/\y in {0/0,6/0,0/6}{
 \begin{scope}[shift={(\x,\y)}]
@@ -125,14 +309,47 @@ For $w<2\sqrt3$, assign each point to any one containing kite. Each label is use
 \foreach \x/\y/\n in {1.15/1.15/1,3.7/1.15/2,1.15/3.7/3,9.7/1.15/4,7.15/3.7/5,7.15/1.15/6,1.15/9.7/7,1.15/7.15/8,3.7/7.15/9,4.85/4.85/10,2.3/4.85/11,4.85/2.3/12}
 \node[font=\sffamily\bfseries\small,text=ink] at (\x,\y){\n};
 \end{tikzpicture}\par
-{\small\textbf{Figure 2.} Kites 10, 11 and 12\\ cover the medial triangle.}
-\end{minipage}\hfill
-\begin{minipage}[c]{.54\linewidth}
-\centering\small
+\caption{The twelve closed kites. The shaded medial triangle is
+$K_{10}\cup K_{11}\cup K_{12}$. The outer vertices belong to
+$K_1,K_4,K_7$, respectively.}\label{fig:kites}
+\end{figure}
+
+\begin{lemma}[Diameter and dilation]\label{lem:diam}
+Each kite has diameter $w/(2\sqrt3)$. If $w<2\sqrt3$, every
+assignment uses nine distinct labels. A pattern realized at side $w$
+is realized with all distances strictly greater than one at every
+side $W$ with $w<W<2\sqrt3$.
+\end{lemma}
+\begin{proof}
+In an equilateral triangle of side $l=w/2$, the distances among
+the four vertices of a kite are $l/2$, $l/\sqrt3$ and
+$l/(2\sqrt3)$. The vertex-to-centroid distance is largest.
+Convexity extends this bound to the whole kite, as in the
+three-piece construction of Graham \cite[Fig.~4]{graham}.
+At diameter less than one the kite contains at most one packing point.
+Dilation by $W/w$ carries every closed kite to its counterpart at
+side $W$ and multiplies every distance by a number greater than one.
+\end{proof}
+
+We call a packing \emph{strict} when all its pairwise distances exceed
+one. There is no strictness requirement on containment. To prove a
+lower bound on the first side for a pattern it now suffices to exclude
+strict packings at the claimed endpoint.
+
+\section{Pattern orbits and constructions}\label{sec:construction}
+
+\Tab{orbits} gives the list in \Thm{patterns}. Its last four rows
+will be denoted by $\ka,\kb,\kc,\kd$. We use the same symbols for
+their displayed representatives when the orientation is fixed.
+
+\begin{table}[htbp]
+\caption{Pattern representatives and their first sides. Orbit sizes
+count distinct triples, including choices on shared boundaries.}\label{tab:orbits}
+\centering
 \renewcommand{\arraystretch}{1.09}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\begin{tabular*}{.76\linewidth}{@{\extracolsep{\fill}}lccc@{}}
 \toprule
- & Pattern & Orbit size & First side\\
+Orbit & Pattern & Orbit size & First side\\
 \midrule
 &$(1,10,11)$ &6&$3$\\
 &$(1,11,12)$ &3&$3$\\
@@ -147,39 +364,38 @@ $\kc$ &$(2,5,8)$ &2&$c$\\
 $\kd$ &$(2,5,11)$ &6&$c$\\
 \bottomrule
 \end{tabular*}
-\end{minipage}
-\end{center}
-Set
-\[
- a=2+2/\sqrt3,\qquad c=(3+\sqrt{13})/2,\qquad
- f(X)=7X^3-37X^2+57X-36.
-\]
-Let $b$ be the root of $f$ in $(3.2821,3.2822)$. The endpoint signs are opposite and $f'>0$ throughout this interval. Numerically $b=3.282183332927\ldots$.
+\end{table}
 
-\textbf{Theorem 2 (patterns).}
-For $3\le w\le3.39$ a pattern occurs if and only if its representative is listed above and its first side is at most $w$. The totals, including all boundary choices, are
-\begin{center}
-\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
-\toprule
-Side interval & $[3,a)$ & $[a,b)$ & $[b,c)$ & $[c,3.39]$\\
-\midrule
-Patterns &28&34&37&45\\
-Symmetry classes &6&7&8&10\\
-\bottomrule
-\end{tabular*}
-\end{center}
-In particular $[a,b)$ is the maximal interval with the seven specified classes. Scaling up preserves all assigned labels and increases every distance. Class $\kb$ therefore persists for $b\le w<2\sqrt3$. The value $3.39$ is the endpoint of our computation. The next transition is undetermined.
+\begin{proposition}[Realization at the endpoints]\label{prop:witness}
+Each orbit in \Tab{orbits} occurs at its listed side.
+\end{proposition}
+\begin{proof}
+At $w=3$ take the ten sites $(i,j)$ with $i,j$ nonnegative integers
+and $i+j\le3$. Distinct sites have positive integral squared distance.
+The nine outer sites use labels $1,\ldots,9$ once each. Omitting
+the centroid leaves $(10,11,12)$ unused. Omitting any outer site
+allows three choices for the centroid. Thus $1+9\cdot3=28$ patterns
+occur. Applying the six coordinate permutations gives precisely the
+first six orbits of \Tab{orbits}.
 
-\newpage
-\sect{3}{Constructions at the transition values}
-Write $P_i=(x_i,y_i)$ for the point assigned to kite $i$, with $z_i=w-x_i-y_i$. For $w=3$, take the ten sites $(i,j)$, where $i,j$ are nonnegative integers and $i+j\le3$. The nine outer sites use labels 1 through 9 once each. Omit the center to leave $(10,11,12)$ unused. Omit an outer site instead and assign the center to any of its three kites. These choices give $1+9\cdot3=28$ patterns, exactly the first six orbits.
+For the last four rows fix $P_1=(0,0)$, $P_4=(w,0)$ and $P_7=(0,w)$.
+Put $h=w/2$, $r=(w-1)/2$ and, for $\kb$ alone, set
+\begin{equation}\label{eq:t}
+ t=\frac{(b-2)(b+3)}{2(2b-3)}
+   =\frac{-7b^2+31b-6}{18},\qquad d=h-t .
+\end{equation}
+The second expression for $t$ follows from $f(b)=0$.
+\Tab{witness} specifies the other six sites. For each used label
+the four oriented edge tests of \App{verify} are nonnegative, as are
+the 36 values $Q(P_i-P_j)-1$ for $i<j$. These are finite exact
+calculations at the roots in \Tab{roots}. The edge tests certify
+the assignment even when one or more inequalities are equalities.
+\end{proof}
 
-For the other four orbits put $P_1=(0,0)$, $P_4=(w,0)$ and $P_7=(0,w)$. Let $h=w/2$, $r=(w-1)/2$ and, in column $\kb$ only, set
-\[
- t=\frac{(b-2)(b+3)}{2(2b-3)}=\frac{-7b^2+31b-6}{18}, \qquad d=h-t .
-\]
-A dash marks an unused kite. All coordinates in a column use its own value of $w$.
-\begin{center}
+\begin{table}[htbp]
+\caption{Endpoint packings in axial coordinates. Each column uses
+its own side $w$. A dash indicates an unused label.}\label{tab:witness}
+\centering\small
 \renewcommand{\arraystretch}{1.14}
 \begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
 \toprule
@@ -196,28 +412,177 @@ $11$ & $(1,w-2)$ & --- & $(1/2,h)$ & ---\\
 $12$ & $(h,0)$ & $(t,d)$ & $(r,1/2)$ & $(r,1/2)$\\
 \bottomrule
 \end{tabular*}
-\end{center}
-\shead{Origin of the cubic}
-In $\kb$ put $P_{12}=(x,w/2-x)$ on the lower left edge of the medial triangle. Require unit distance to both $(0,w-2)$ and $(w-1,0)$. Equating these squared distances gives $x=(w-2)(w+3)/(2(2w-3))$. Substitution into either squared distance minus one gives
+\end{table}
+
+\subsection{Origin of the cubic}
+For the candidate in column $\kb$, take $P_{12}=(x,w/2-x)$ on
+the edge of $\M$ with $z=w/2$. Equating its squared distances to
+$(0,w-2)$ and $(w-1,0)$ gives
+$x=(w-2)(w+3)/(2(2w-3))$. Substituting this value into either
+squared distance and subtracting one gives
+\begin{equation}\label{eq:cubic}
+ \frac{(w-2)f(w)}{4(2w-3)^2}.
+\end{equation}
+At $w=b$ the translated point $P_{10}=P_{12}+(0,1)$ has corresponding
+contacts with $P_8$ and $P_5$. The lower bound in \Sec{cubic} will
+apply to all packings of this pattern without any prescribed contacts.
+
+\section{Corner normalization and side comparison}\label{sec:geom}
+
+\begin{lemma}[Corner normalization]\label{lem:corner}
+For $w<2\sqrt3$, move the point of each occupied corner kite
+$K_1,K_4,K_7$ to its corresponding vertex. The moves preserve the
+assignment, separation and, when present, strict separation.
+If a point left in place is at distance one from a corresponding
+vertex, the original corner point was already at that vertex.
+\end{lemma}
+\begin{proof}
+Fix a vertex $V$. Its assigned point $P$ satisfies $r=|P-V|<1$
+by \Lem{diam}. For any other point $R$ put $s=|R-V|$. The angle
+at $V$ is at most $60^\circ$, so
+\begin{equation}\label{eq:sector}
+ |P-R|^2\le r^2+s^2-rs\le\max\{r^2,s^2\}.
+\end{equation}
+The inequality holds also for $r=0$ or $s=0$ by direct evaluation.
+Hence $s\ge1$, with strict inequality for a strict packing.
+For $s=1$, any $0<r<1$ would give $r^2+1-r<1$. Applying the
+argument successively to the occupied corner kites proves the claim.
+\end{proof}
+
+We call the resulting configuration \emph{normalized}. Only the
+classification and preliminary estimates use these moves. In the
+stability argument we recover bounds for the original corner points.
+
+\subsection{A comparison on a side}\label{sec:compare}
+The following estimate compares one distance at a time. Its fixed
+comparison points need not form a packing. Throughout the proofs,
+terminating decimals in inequalities denote exact rational numbers.
+
+\begin{lemma}[Side comparison]\label{lem:side}
+In any permutation of the three coordinates, write $V=(w,0)$ and
+$E=(w-1,0)$. Suppose $a\le w\le3.303$, $R=(r,s)$, $P=(x,y)$, and
+\begin{equation}\label{eq:sidebox}
+\begin{gathered}
+ |R-V|\ge1,\qquad 2.10\le r\le2.32,\qquad 0\le s\le .04,\\
+ 1.09\le x\le1.20,\qquad .46\le y\le1.06 .
+\end{gathered}
+\end{equation}
+Then $|P-R|\le |P-E|$, with equality only if $R=E$.
+More precisely, for $\tau=w-1-r$ we have $\tau\ge .4s$ and
+\begin{equation}\label{eq:gain}
+ |P-E|^2-|P-R|^2\ge .7(\tau-.4s)+.42s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+From $Q(w-r,-s)\ge1$ and $w-r>s/2$ we obtain
 \[
- \frac{(w-2) f(w)}{4(2w-3)^2}.
+ w-r\ge s/2+\sqrt{1-3s^2/4}\ge1+.4s ,
 \]
-The translated point $P_{10}=P_{12}+(0,1)$ has matching contacts with $P_8$ and $P_5$. This calculation supplies a candidate. \Sec{6} gives the lower bound without assuming any of these contacts.
+where $\sqrt{1-3s^2/4}\ge1-s^2$ for $0\le s\le .04$.
+Set $F(r,s)=Q(r-x,s-y)$. On the rectangle in \eqref{eq:sidebox},
+\begin{align*}
+ F_r&=2(r-x)+s-y\ge .74,\\
+ F_s-.4F_r&=.2(r-x)+1.6(s-y)\le-.426 .
+\end{align*}
+First increase $r$ to $w-1-.4s$, then follow the line
+$r=w-1-.4s$ as $s$ decreases to zero. Both segments stay in
+the rectangle since
+$2.10<2.138\le w-1-.4s\le w-1\le2.303<2.32$.
+Integration gives \eqref{eq:gain}. Either nonzero step increases $F$
+strictly.
+\end{proof}
 
-\shead{Checking all inequalities}
-The companion program \texttt{check.py} verifies the four edge inequalities of every assigned kite and all 36 squared-distance inequalities for each construction. It uses rational polynomials reduced modulo $3X^2-12X+8$, $f(X)$ or $X^2-3X-1$, respectively. A zero remainder certifies equality. Otherwise it encloses each monomial using rational endpoints bracketing the positive root in question. The program checks the bracket signs and monotonicity and stops if a sign is ambiguous. All tests pass.
+\section{Exact finite exclusion and localization}\label{sec:finite}
 
-Each larger side admits the same patterns by dilation. To rule out smaller sides for a given pattern it suffices to rule out \emph{strict} pairwise distances $>1$ at its proposed first side. This observation lets us retain exact contacts in all finite calculations.
+The computation has two tasks. It removes impossible orbits at a
+single rational side and bounds individual coordinates in the
+four remaining transition cases. Neither task requires finding a
+packing numerically. Vertex comparisons for tile elimination also
+occur in the work of Nurmela and \"Osterg\aa rd \cite[\S2]{no}.
 
-\newpage
-\sect{4}{The finite part of the proof}
-\shead{Corner normalization}
-When a corner kite is used, move its point to its vertex $V$. In the range $w<2\sqrt3$ considered here, its initial distance $r$ to $V$ is less than one. For any other point at distance $s$ from $V$, the angle at $V$ is at most $60^\circ$, so the squared distance between the points is at most
-$r^2+s^2-rs\le\max(r^2,s^2)$. Hence $s\ge1$, with strict inequality for strict packings. The move preserves the assignment and the required separation. Perform it successively for every used corner kite. If a remaining point has $s=1$, then $0<r<1$ would give $r^2+1-r<1$, so the original corner point must already equal $V$.
+\begin{lemma}[Vertex criterion]\label{lem:vertex}
+Let $C,D$ be the convex hulls of nonempty finite sets $\{p_s\}$
+and $\{q_t\}$. For all $p\in C$ and $q\in D$,
+\begin{equation}\label{eq:vertex}
+ Q(p-q)\le\max_{s,t}Q(p_s-q_t).
+\end{equation}
+In particular, if every vertex pair has squared distance strictly
+less than one, no two points of a packing can occupy $C,D$ respectively.
+\end{lemma}
+\begin{proof}
+For convex representations $p=\sum_s\lambda_s p_s$ and
+$q=\sum_t\mu_t q_t$, the products $\lambda_s\mu_t$ are nonnegative
+and sum to one. Convexity gives
+\[
+ Q(p-q)=Q\biggl(\sum_{s,t}\lambda_s\mu_t(p_s-q_t)\biggr)
+ \le \sum_{s,t}\lambda_s\mu_t Q(p_s-q_t)
+ \le\max_{s,t}Q(p_s-q_t).\qedhere
+\]
+\end{proof}
 
-\shead{A finite localization lemma}
-For $w=3.39$, only the ten orbits in \Sec{2} can occur. At $a,b$ and throughout $[c,3.303]$, respectively, any normalized configuration of the indicated type satisfies the following bounds. All terminating decimals in the proof denote rational numbers.
-\begin{center}
+\begin{lemma}[Preservation of feasible assignments]\label{lem:sound}
+For a fixed pattern, let each used label have a domain consisting
+of finitely many closed triangular cells, possibly singletons.
+Suppose the domains cover all normalized packings of this pattern.
+The following operations preserve that property.
+\begin{enumerate}
+\item Replace a cell by its four closed midpoint subtriangles.
+\item Delete a cell $C$ of label $i$ if some other used label $j$
+has the following property. Every vertex of $C$ is at distance
+strictly less than one from every vertex of every remaining cell of $j$.
+\end{enumerate}
+An empty domain excludes the pattern.
+\end{lemma}
+\begin{proof}
+The midpoint subdivision covers its parent including the boundary.
+For a packing with $P_i\in C$, some current cell $D$ of label $j$
+must contain $P_j$. Under the deletion hypothesis \Lem{vertex}
+would give $|P_i-P_j|<1$. Thus no deletion removes a feasible choice.
+Induction proves the assertion for any finite sequence of operations.
+\end{proof}
+
+A vertex pair at distance exactly one passes the compatibility test.
+Changing the deletion condition to a non-strict inequality could
+remove configurations at the very endpoints under study.
+
+\begin{lemma}[Finite localization]\label{lem:finite}
+At $w=3.39$ only the ten orbits of \Tab{orbits} are possible.
+In the orientations of that table, normalized packings of types
+$\ka$ at $a$, $\kb$ at $b$, and $\kc,\kd$ throughout $c\le w\le3.303$
+satisfy the bounds of \Tab{boxes}.
+\end{lemma}
+\begin{proof}
+The six coordinate permutations partition the $\binom{12}{3}=220$
+triples into 43 orbits. Initialize each occupied corner at its vertex
+by \Lem{corner}, and split each other kite along its vertex-to-centroid
+diagonal. At each depth apply the deletion rule to exhaustion or until
+a domain is empty. Subdivide all remaining nonsingleton cells before
+the next depth. Each pass terminates because only finitely many cells
+are present and every change at fixed depth deletes a cell.
+
+At $339/100$ this calculation empties a domain for 33 representatives,
+covering 175 triples. \App{data} lists the excluded representatives
+by first empty depth. \Lem{sound} proves exclusion at this side and
+\Lem{diam} extends it to smaller sides.
+
+For a localization run with $L\le w\le W$, dilate the configuration
+to $W$. On the integer triangle of side $N$ in \App{verify}, a
+coordinate $u$ represents $wu/N$ in the original configuration.
+If the extrema of this coordinate among surviving vertices are
+$u_-,u_+$, linearity and nonnegativity give
+\begin{equation}\label{eq:outward}
+ L u_-/N\ \le\ wu/N\ \le\ W u_+/N .
+\end{equation}
+The four runs of \Tab{runs} give the outward enclosures in
+\Tab{boxes}. All their arithmetic is specified in \App{verify}.
+The existence of packings in the retained orbits follows separately
+from \Prop{witness}.
+\end{proof}
+
+\begin{table}[htbp]
+\caption{Bounds for normalized packings. An interval applies to each
+coordinate in its row.}\label{tab:boxes}
+\centering\small
 \small\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
@@ -234,73 +599,35 @@ $\kb$ at $b$ & $x_3,x_8,y_6,z_5$ & $[0,.04]$\\
  & $x_{12},x_{10}$ & $[1.10,1.16]$\\
  & $y_{12},z_{10}$ & $[.48,.68]$\\
 \midrule
-$\kc,\kd$, $c\le w\le3.303$ & $x_6,y_9$ & $[2.24,2.32]$\\
+$\kc,\kd$ at $c\le w\le3.303$ & $x_6,y_9$ & $[2.24,2.32]$\\
  & $y_6,z_9$ & $[0,.04]$\\
- & $x_{10},y_{10},z_{10}$ & $[1.62,1.66], [1.14,1.18], [.48,.54]$ respectively\\
- & $x_{12},y_{12}$ & $[1.10,1.18], [.48,.56]$ respectively\\
+ & $x_{10}$ & $[1.62,1.66]$\\
+ & $y_{10}$ & $[1.14,1.18]$\\
+ & $z_{10}$ & $[.48,.54]$\\
+ & $x_{12}$ & $[1.10,1.18]$\\
+ & $y_{12}$ & $[.48,.56]$\\
 \bottomrule
 \end{tabular*}
-\end{center}
-\textit{Proof.}
-Enumerate the $\binom{12}{3}=220$ triples and the six coordinate permutations. There are 43 orbits. For each representative, use singleton domains for occupied corners. Split every other occupied kite along its vertex-to-centroid diagonal. A domain is the union of the remaining closed triangles for its one assigned point.
+\end{table}
 
-Delete a cell $C$ of domain $i$ if for some $j\ne i$ every vertex of $C$ is at distance strictly less than one from every vertex of every cell of domain $j$. Indeed, for convex combinations $p=\sum_s\lambda_s p_s$ and $q=\sum_t\mu_t q_t$,
-\[
- Q(p-q)\le\sum_{s,t}\lambda_s\mu_t Q(p_s-q_t).
-\]
-Thus no packing loses a feasible point. Iterate until no deletion is possible or a domain empties. When needed, subdivide surviving triangles into four by edge midpoints and repeat. \Sec{4.1} gives the arithmetic and scaling details.
+\section{Sharp endpoints and the classification}\label{sec:endpoints}
 
-\newpage
-\sect{4.1}{Arithmetic and a distance comparison}
-For a run to depth $D$, use an integer triangle of side $N=12\cdot 2^D$. Its kites have integral vertices at level zero and every requested midpoint is integral. At physical side $W=p/q$, the test retaining a vertex pair of difference $(u,v)$ is
-\[
-                   p^2 Q(u,v)\ \ge\ N^2 q^2 .
-\]
-The 33 orbits outside the list, covering 175 triples, have an empty domain at $W=339/100$. Their first empty levels $2,3,4,5,6$ have respective counts $1,14,12,3,3$. This excludes them also at all smaller sides.
+Fix the orientations of \Tab{orbits}. By \Lem{corner} we may
+normalize each packing, even when seeking to exclude only strict
+packings. The six applications of \Lem{side} below use exactly
+the coordinate pairs in \Tab{frames}. In each case \Tab{boxes}
+implies \eqref{eq:sidebox} in the indicated coordinates.
 
-For each row below use $L\le w\le W$. Dilate a putative packing from $w$ to $W$. A surviving integer coordinate $u$ corresponds to the original coordinate $uw/N$, bounded between $uL/N$ and $uW/N$. Linear coordinate extrema occur at vertices. The program verifies all intervals in \Sec{4} using these outward bounds.
-\begin{center}
-\small\renewcommand{\arraystretch}{1.16}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccl@{}}
-\toprule
-Orbit&$L$&$W$&$D$&Surviving cell counts in increasing used-label order\\
-\midrule
-$\ka$&3.154&3.155&5&$1,65,1,102,1,1,3,2,2$\\
-$\kb$&3.2821&3.2822&6&$1,117,1,17,17,1,117,65,65$\\
-$\kc$&3.302&3.303&6&$1,5,1,5,1,5,4,4,4$\\
-$\kd$&3.302&3.303&6&$1,161,1,18,1,1074,5,5,13$\\
-\bottomrule
-\end{tabular*}
-\end{center}
-The finite check uses \texttt{finite\_checks()} in the supplied source. The domains give necessary bounds only. We next prove the analytic inequalities needed for the exact endpoints. \hfill$\square$
-
-\shead{A comparison with a fixed point on a side}
-\textbf{Side comparison.} In any permutation of the coordinates take $V=(w,0)$ and $E=(w-1,0)$. Suppose $a\le w\le3.303$, $R=(r,s)$, $P=(x,y)$ and
-\[
- \begin{gathered}
-  |R-V|\ge1,\quad 2.10\le r\le2.32,\quad 0\le s\le .04,\\
-  1.09\le x\le1.20,\qquad .46\le y\le1.06 .
- \end{gathered}
-\]
-Then $|P-R|\le|P-E|$, with equality only if $R=E$.
-
-\textit{Proof.}
-The corner constraint gives
-\[
- w-r\ge s/2+\sqrt{1-3s^2/4}\ge1+.4s,
-\]
-since $w-r>s/2$ and $\sqrt{1-3s^2/4}\ge1-s^2$. Put $F(r,s)=Q(r-x,s-y)$. On the given rectangle,
-\[
- F_r=2(r-x)+s-y\ge .74,\qquad F_s-.4F_r=.2(r-x)+1.6(s-y)\le-.426.
-\]
-Increase $r$ to $w-1-.4s$, then follow that line as $s$ decreases to zero. Since $2.10<2.138\le w-1-.4s\le w-1\le2.303<2.32$, the path stays inside the rectangle. A nonzero step strictly increases $F$. We will also use these derivative bounds throughout the interval of Theorem~3. \hfill$\square$
-
-\newpage
-\sect{5}{The two geometric thresholds}
-Apply the normalization and interval bounds of \Sec{4}. We use the comparison in \Sec{4.1} only for individual distances. Its fixed points need not form a new packing.
-
-\shead{The first occurrence of $\ka$}
-Let $w=a$, and write $u_i=x_i+y_i/2$. Distances squared are $(\Delta u)^2+3(\Delta y)^2/4$. Compare $P_{11}$ to $P_8$ in coordinates $(y,x)$ and to $P_9$ in coordinates $(y,z)$. Both comparisons use corner 7. In the original coordinates, $(0,w-1)$ and $(1,w-1)$ are at least as far from $P_{11}$ as $P_8$ and $P_9$, respectively. Set
+\subsection{The first orbit with two medial labels}\label{sec:alpha}
+\begin{proposition}\label{prop:a}
+The first side of $\ka$ is $a$. At this side $P_{12}$ is a side
+midpoint in every realization of the displayed representative.
+\end{proposition}
+\begin{proof}
+Let $w=a$, and write $u_i=x_i+y_i/2$. Distances squared are $(\Delta u)^2+3(\Delta
+y)^2/4$. Compare $P_{11}$ to $P_8$ in coordinates $(y,x)$ and to $P_9$ in coordinates
+$(y,z)$. Both comparisons use corner 7. In the original coordinates, $(0,w-1)$ and
+$(1,w-1)$ are at least as far from $P_{11}$ as $P_8$ and $P_9$, respectively. Set
 \[
  t_0=|u_{11}-w/2|=|x_{11}-z_{11}|/2\le .06,\qquad
  \delta=w-2-y_{11}.
@@ -312,54 +639,102 @@ The nearer of the two fixed points gives
 Here $1+\delta>0$, so $\delta\ge0$. Also $\delta\le .025$, and
 $t_0(1-t_0)\le 3\delta(2+\delta)/4$, whence $t_0\le2\delta$.
 Since $P_{12}\in M_w$, we have $|u_{12}-w/2|\le y_{12}/2$. Thus for $v=\delta+y_{12}\in[0,.085]$,
-\[
+\begin{equation}\label{eq:alpha}
  |P_{11}-P_{12}|^2
  \le 4v^2+\tfrac34(2/\sqrt3-v)^2
  =1-\sqrt3\,v+\tfrac{19}{4}v^2\le1 .
-\]
-Strict separation is impossible. The construction in \Sec{3} makes $a$ sharp. In the equality case $v=0$ forces $y_{12}=0$, so the medial point $P_{12}$ is a side midpoint.
+\end{equation}
+Indeed $|u_{11}-u_{12}|\le2\delta+y_{12}/2\le2v$, and
+$y_{11}-y_{12}=2/\sqrt3-v$. For $v>0$ the last inequality
+in \eqref{eq:alpha} is strict. Separation thus forces $v=0$,
+so $y_{12}=0$ and $x_{12}=w/2$ by medial containment.
+There is a unit contact, excluding a strict packing.
+Apply \Lem{diam} and \Prop{witness}.
+\end{proof}
 
-\shead{The simultaneous onset of $\kc$ and $\kd$}
+\subsection{The common endpoint of two orbits}\label{sec:gamma}
+\begin{proposition}\label{prop:c}
+The first side of each of $\kc$ and $\kd$ is $c$. At $w=c$,
+writing $h=c/2$ and $r=(c-1)/2$, the displayed representatives
+satisfy
+\begin{equation}\label{eq:forced}
+ P_6=(c-1,0),\quad P_9=(1,c-1),\quad
+ P_{10}=(h,r),\quad P_{12}=(r,1/2).
+\end{equation}
+\end{proposition}
+\begin{proof}
 Take $w=c$, $h=w/2$ and $r=(w-1)/2$. Both patterns use labels $4,6,7,9,10,12$.
-With corner 4 in coordinates $(x,y)$, compare $P_{12}$ to $P_6$. With corner 7 in coordinates $(y,z)$, compare $P_{10}$ to $P_9$. The resulting inequalities are
+With corner 4 in coordinates $(x,y)$, compare $P_{12}$ to $P_6$. With corner 7 in
+coordinates $(y,z)$, compare $P_{10}$ to $P_9$. The resulting inequalities are
 \[
  Q(x_{12}-w+1,y_{12})\ge1,\qquad Q(x_{10}-1,y_{10}-w+1)\ge1.
 \]
-Write $v=y_{12}$. Since $x_{12}+v\ge h$ and $x_{12}\le1.18$, the first quadratic decreases in $x_{12}$ from $h-v$ to $x_{12}$. Hence
+Write $v=y_{12}$. Since $x_{12}+v\ge h$ and $x_{12}\le1.18$, the derivative $2(x-w+1)+v$
+is negative for $h-v\le x\le x_{12}$. Hence
 \[
  1\le Q(1-h-v,v)=(h-1)^2+(h-1)v+v^2 .
 \]
-This expression is increasing for $v\ge0$ and equals one at $v=1/2$, using $w^2=3w+1$. Therefore $v\ge1/2$. For the second quadratic $H=Q(x_{10}-1,y_{10}-w+1)$ the bounds in \Sec{4} give
+This expression is increasing for $v\ge0$ and equals one at $v=1/2$, using $w^2=3w+1$.
+Therefore $v\ge1/2$. For the second quadratic $H=Q(x_{10}-1,y_{10}-w+1)$ the bounds in
+\Tab{boxes} give
 \[
  H_x\ge 2(.62)+1.14-2.303>0,\qquad
  H_y\le .66+2(1.18-2.302)<0 .
 \] Its value at $(h,r)$ is one. Since $x_{10}\le h$, we get $y_{10}\le r$.
 
-Both coordinates of $P_{10}-P_{12}$ are positive. Thus
+Both coordinates of $P_{10}-P_{12}$ are positive. They are at
+most $v$ and $r-v$, respectively, since $x_{12}\ge h-v$.
+Monotonicity of $Q$ in the positive quadrant gives
 \[
  1\le |P_{10}-P_{12}|^2\le Q(v,r-v)=r^2-rv+v^2\le1 .
 \]
-The final quadratic decreases strictly on $[.5,.56]$ and equals one at $.5$. Equality forces $P_{10}=(h,r)$ and $P_{12}=(r,1/2)$. Both comparisons must be equalities, forcing $P_6=(w-1,0)$ and $P_9=(1,w-1)$. This proves the two lower bounds. The quantitative form of this argument in \Sec{8} controls the displacement of all nine points for sides just above $c$.
+The final quadratic decreases strictly on $[.5,.56]$ and equals one at $.5$. Equality
+first gives $v=1/2$, then $x_{10}-x_{12}=v$ and $y_{10}=r$. Thus $x_{10}=h$ and
+$x_{12}=h-v$, giving $P_{10}=(h,r)$ and $P_{12}=(r,1/2)$. Both comparisons must be
+equalities, forcing $P_6=(w-1,0)$ and $P_9=(1,w-1)$.
+The forced contact excludes strict separation. Together with
+\Lem{diam} and \Prop{witness} this proves both endpoint claims.
+\end{proof}
 
-\newpage
-\sect{6}{The cubic transition}
-Take $\kb$ at $w=b$. Use $u_i=y_i+x_i/2$ in this section, so squared distances are $3(\Delta x)^2/4+(\Delta u)^2$. Set
-\[
- m=(w-1)/2,\quad u_*=(w-t)/2,\quad e=(t-1)/2,\quad V=w-2-u_* ,
-\]
-where $t$ is from \Sec{3}. Then $u_*=m-e$, $1.129<t<1.131$, $.20<V<.21$, and the two contacts defining $b$ give
-\[
- \tfrac34 t^2+V^2=1,\qquad
- G(t)=1,\qquad G(x)=\tfrac34(w-1-x)^2+\tfrac14(x-1)^2.
-\]
-The function $G$ decreases strictly on $[1.10,1.16]$, since $G'(x)=2x+1-3w/2$ there.
+\subsection{The cubic transition}\label{sec:cubic}
 
-\shead{Bounding the two medial coordinates}
-The bounds in \Sec{4} give $u_{10}-u_{12}=w-z_{10}-y_{12}-(x_{10}+x_{12})/2\ge .7621$. Write $\Delta=|x_{10}-x_{12}|\le .06$.
+We now treat $\kb$ at $w=b$. We use the orthogonal projection
+$u_i=y_i+x_i/2$ in this subsection, so that
+$|P_i-P_j|^2=3(x_i-x_j)^2/4+(u_i-u_j)^2$. Put
+\[
+ m=(w-1)/2,\qquad u_*=(w-t)/2,\qquad
+ e=(t-1)/2,\qquad V=w-2-u_* ,
+\]
+where $t$ is defined in \eqref{eq:t}. Then $u_*=m-e$,
+$1.129<t<1.131$ and $.20<V<.21$ by the bracket for $b$.
+The two contacts used in deriving \eqref{eq:cubic} yield
+\begin{equation}\label{eq:g}
+ \tfrac34 t^2+V^2=1,\qquad G(t)=1,\qquad
+ G(x)=\tfrac34(w-1-x)^2+\tfrac14(x-1)^2 .
+\end{equation}
+Indeed, the candidate $P_{12}$ has $u$-coordinate $u_*$, and the
+other two sites have coordinates $w-2$ and $m$. On $[1.10,1.16]$
+we have $G'(x)=2x+1-3w/2<0$.
+
+\begin{lemma}\label{lem:cubic}
+For every normalized realization of $\kb$ at $w=b$, after reflection if necessary, $u_{12}\le m+.01$ and both $x_{12}$
+and $x_{10}$ are at most $t$.
+\end{lemma}
+\begin{proof}
+By \Tab{boxes},
+\[
+ u_{10}-u_{12}=w-z_{10}-y_{12}-(x_{10}+x_{12})/2\ge .7621 .
+\]
+Write $\Delta=|x_{10}-x_{12}|\le .06$.
 Separation gives $u_{10}-u_{12}\ge\sqrt{1-3\Delta^2/4}\ge 1-\Delta^2$.
-The reflection swapping $y,z$ acts on labels as $(1\ 7)(2\ 9)(3\ 8)(5\ 6)(10\ 12)$. It preserves $\kb$ and the coordinate bounds, replacing $u$ by $w-u$. The smaller of $u_{12}$ and $w-u_{10}$ is at most $m+\Delta^2/2$. Choose the orientation with $u_{12}\le m+.01$.
+The reflection swapping $y,z$ acts on labels as $(1\ 7)(2\ 9)(3\ 8)(5\ 6)(10\ 12)$. It
+preserves $\kb$ and the coordinate bounds, replacing $u$ by $w-u$. The smaller of
+$u_{12}$ and $w-u_{10}$ is at most $m+\Delta^2/2$. Choose the orientation with
+$u_{12}\le m+.01$.
 
-Since $P_{12}\in M_w$, we have $u_{12}\ge (w-x_{12})/2$. Thus $|u_{12}-m|\le(x_{12}-1)/2$. Compare $P_{12}$ to $P_6$ as in \Sec{4.1}. The fixed point $(w-1,0)$ has $u=m$, giving
+Since $P_{12}\in M_w$, we have $u_{12}\ge (w-x_{12})/2$. Since $.01<(x_{12}-1)/2$, we
+obtain $|u_{12}-m|\le(x_{12}-1)/2$. Compare $P_{12}$ to $P_6$ as in \Lem{side}. The
+fixed point $(w-1,0)$ has $u=m$, giving
 $1\le 3(w-1-x_{12})^2/4+(u_{12}-m)^2\le G(x_{12})$.
 Consequently $x_{12}\le t$.
 
@@ -368,105 +743,207 @@ Suppose $x_{10}=t+s$ with $s>0$ and let $d=t-x_{12}\ge0$. Then $\Delta=d+s\le .0
  u_{10}-(m+1)\ge -e+d/2-(d+s)^2
  \ge -e-s/2=-(x_{10}-1)/2 .
 \]
-The upper bound $(x_{10}-1)/2$ follows from $y_{10}\le w/2$. Compare $P_{10}$ to $P_5$ in coordinates $(x,z)$ using corner 4. The fixed point is $(w-1,1)$ in the original coordinates, with $u=m+1$. Thus $1\le G(x_{10})$, a contradiction. Both $x$ coordinates are at most $t$.
+The first step uses $u_{12}\ge m-e+d/2$, and the second uses $(d+s)^2\le(d+s)/2$. The
+upper bound $(x_{10}-1)/2$ follows from $y_{10}\le w/2$. Compare $P_{10}$ to $P_5$ in
+coordinates $(x,z)$ using corner 4. The fixed point is $(w-1,1)$ in the original
+coordinates, with $u=m+1$. Thus $1\le G(x_{10})$, a contradiction. Both $x$ coordinates
+are at most $t$.
+\end{proof}
 
-\shead{Forcing a unit contact}
+\begin{proposition}\label{prop:b}
+The first side of $\kb$ is $b$.
+\end{proposition}
+\begin{proof}
+Use the orientation of \Lem{cubic}.
 Let $D=\max\{x_3,x_8,t-x_{12},t-x_{10}\}\le .04$. Using corners 1 and 7, we get
 \[
  u_3\ge 1-D^2,\quad u_8\le w-1+D^2,\quad
  u_8-u_3\ge1-D^2,\quad u_3\le w-2+2D^2 .
 \]
-Indeed kite 3 has $x+y\le w/2$ and kite 8 has $y\ge w/2$, so $u_3\le w/2\le u_8$. Along $1,3,8,7$ each $x$-gap is at most $D$. Each successive $u$-gap is therefore at least $\sqrt{1-3D^2/4}\ge1-D^2$. The last bound follows by subtraction.
-We have $u_{12}\ge u_*$ and $u_{12}-u_3\le m+.01-1+D^2<V$. Hence separation of $P_3,P_{12}$ and $0<x_{12}-x_3\le t$ require $u_3-u_{12}\ge V$, so $u_3\ge w-2$.
+Indeed kite 3 has $x+y\le w/2$ and kite 8 has $y\ge w/2$, so $u_3\le w/2\le u_8$. Along
+$1,3,8,7$ each $x$-gap is at most $D$. Each successive $u$-gap is therefore at least
+$\sqrt{1-3D^2/4}\ge1-D^2$. The last bound follows by subtraction.
+We have $u_{12}\ge u_*$ and $u_{12}-u_3\le m+.01-1+D^2<V$. As $0<x_{12}-x_3\le t$, separation and \eqref{eq:g} imply
+$|u_3-u_{12}|\ge V$. The preceding strict inequality fixes the sign.
+Hence $u_3-u_{12}\ge V$ and $u_3\ge u_*+V=w-2$.
 It follows that $u_8\ge w-1-D^2> w/2+t/2\ge u_{10}$. Also $u_{10}\ge u_*+1-D^2$, since $\Delta=|(t-x_{10})-(t-x_{12})|\le D$.
 
-For each of the pairs $(3,12),(8,10)$ the absolute $u$ difference is at most $V+2D^2$. The two positive $x$ differences are $t-[(t-x_{12})+x_3]$ and $t-[(t-x_{10})+x_8]$. At least one bracket is at least $D$. The corresponding squared distance is bounded by
+Combining these bounds gives
+\[
+ 0<u_3-u_{12}\le w-2+2D^2-u_*=V+2D^2,\qquad
+ 0<u_8-u_{10}\le V+2D^2.
+\] For these two pairs the positive $x$ differences are $t-[(t-x_{12})+x_3]$ and $t-[(t-x_{10})+x_8]$. At least one bracket is at least $D$. The corresponding squared distance is bounded by
 \[
  \tfrac34(t-D)^2+(V+2D^2)^2
  =1+D[-3t/2+(.75+4V)D+4D^3]\le 1 ,
 \]
-since the bracket is at most $-1.629644$. At $D=0$ the bound is one, which also rules out strict separation. This excludes strict separation at $b$ and proves Theorem~2.
+since the bracket is at most $-1.629644$. At $D=0$ the bound is one, which also rules out strict separation.
+As in \Prop{a}, dilation excludes every smaller side and the
+corresponding column of \Tab{witness} gives existence.
+\end{proof}
 
-\newpage
-\sect{7}{The medial triangle}
-\shead{The first three points and the equality case}
-For Theorem~1, assign points in $M_w$ to medial kites first, including boundary points. For $w\le3.39$ the used labels among $10,11,12$ now count the medial points. By Theorem~2 the maximum is one below $a$ for $w\ge3$, two from $a$ up to $c$ (excluding $c$), and three at $c$. \Sec{3} attains each bound. Omitting the center of the ten-site array gives zero medial points. The lower bound $w\ge3$ follows from Melissen \cite[Sec.~2.4]{melissen}.
+\begin{proof}[Proof of \Thm{patterns}]
+By \Lem{finite} and dilation every orbit on $[3,3.39]$ occurs
+in \Tab{orbits}. \Prop{witness} and
+Propositions~\ref{prop:a}, \ref{prop:c} and~\ref{prop:b}
+give the first side in every row, since $w\ge3$ for any packing.
+Adding the orbit sizes gives $28$, $28+6$, $34+3$ and $37+2+6$.
+Each realized assignment persists under dilation by \Lem{diam}.
+\end{proof}
 
-At $c$, only $\kc$ uses all three central labels up to symmetry. The cyclic permutation of $(x,y,z)$ preserves $\kc$. Apply the equality argument of \Sec{5} also to its two rotations by $120^\circ$ and $240^\circ$. This fixes all six noncorner points as in column $\kc$ in \Sec{3}. Each corner has a fixed site exactly one unit away. By the last observation in the corner argument, all three corner points were at their vertices before normalization. This proves uniqueness even for points on shared boundaries.
+Thus $[a,b)$ is the maximal interval with exactly the seven specified
+orbits. In particular $\kb$ persists for $b\le w<2\sqrt3$ even beyond
+the interval on which we have excluded all unlisted orbits.
 
-The assignment order matters. In column $\kc$ the point $(1/2,c/2)$ belongs to both kites 11 and 8. Reassigning it to 8 gives pattern $\kd$ without moving a point. The separate example in column $\kd$ has only two medial points.
+\section{From assignments to medial occupancy}\label{sec:occupancy}
 
-\shead{Extending smaller packings}
-For $w<2\sqrt3$ the three kites of $M_w$ allow at most three points. At $w=2\sqrt3$, take the six vertices of the four midpoint triangles and their four centroids. Each small triangle has side $\sqrt3$ and circumradius one. Its centroid is at least one from every vertex in the subdivision, adjacent centroids are one apart, and the three outer centroids are $\sqrt3$ apart. Deleting one outer centroid leaves nine points, four in $M_w$.
+\begin{lemma}[Boundary assignments]\label{lem:boundary}
+For $w<2\sqrt3$ the largest number of used medial labels over
+all assignments of a fixed packing $P$ equals $m_w(P)$.
+\end{lemma}
+\begin{proof}
+Every point assigned to $K_{10},K_{11}$ or $K_{12}$ belongs to
+$\M$. Conversely, assign each point in $\M$, including any boundary
+point, to a containing medial kite and assign the others to containing
+outer kites. Two points cannot receive the same label by \Lem{diam}.
+\end{proof}
 
-For $w<4$, subdividing $M_w$ into four triangles of side $w/4<1$ gives at most four medial points. At $w=4$ the integer array $x,y,z\ge0$, $x+y+z=4$ has six sites with all coordinates at most two and nine other sites. Select five or six of the first group and complete the packing from the second.
+For example, in column $\kc$ of \Tab{witness}, the point
+$(1/2,c/2)$ belongs to both $K_{11}$ and $K_8$. Reassigning it
+to $K_8$ gives $\kd$ without moving any point. The distinct example
+in column $\kd$ has only two medial points. Thus a single pattern
+can describe packings with different occupancies.
 
-Write $L_j$ for the minimum side for $j$ unit-separated points. For $j=7,8,9$ the necessary bound $w\ge2L_j$ is attained by placing an optimal packing in $M_w$ and adding $9-j$ outer vertices. Each is at distance at least $\sqrt3\,w/4>1$ from $M_w$. The values $L_7=1+\sqrt3$, $L_8=1+\sqrt{33}/3$ and $L_9=3$ are classical \cite[Table~1 and Secs.~2.2--2.4]{melissen}. This completes the proof. \hfill$\square$
+\begin{proof}[Proof of \Thm{occ}]
+\emph{Occupancies zero through three.}
+Melissen's bound \cite[\S2.4]{melissen} implies $w\ge3$.
+Deleting the centroid of the ten-site array gives zero medial points.
+Deleting an outer site gives one. By \Lem{boundary} and \Thm{patterns}
+the maximum occupancy is one on $[3,a)$, two on $[a,c)$ and three
+on $[c,3.39]$. The packings in \Fig{occ} attain the corresponding
+thresholds.
 
-\shead{Stability at $W_3$}
-Let $P^*=\{S_i\}$ be the configuration in column $\kc$. For $w\ge c$ put
+\emph{Uniqueness at $c$.}
+Only $\kc$ uses all three medial labels, up to symmetry.
+The cyclic permutation of $(x,y,z)$ preserves its omitted triple.
+Applying \eqref{eq:forced} in the three cyclic frames fixes all six
+noncorner points as in column $\kc$ of \Tab{witness}. Each corner
+has a fixed neighbor exactly one unit away. By \Lem{corner}, all
+three corner points were at the vertices before normalization.
+This proves uniqueness even for assignments on shared boundaries.
+
+\emph{Occupancies four through six.}
+For $w<2\sqrt3$, \Lem{boundary} gives at most three medial points.
+At $w=2\sqrt3$ take the six vertices of the midpoint subdivision
+and the four centroids of its small triangles. Each small triangle
+has side $\sqrt3$ and circumradius one. In the triangular grid
+of side $\sqrt3$ the three vertices of each elementary face are
+its centroid's nearest grid sites, at distance one. This also
+follows by evaluating \eqref{eq:q} at the six vertices.
+The medial centroid is one unit from each outer centroid,
+and the outer centroids are $\sqrt3$ apart. Deleting one outer
+centroid leaves nine points, four of them medial.
+
+For $w<4$, dividing $M_w$ into four triangles of side $w/4<1$
+allows at most four points there. At $w=4$ the nonnegative integer
+triples with $x+y+z=4$ have six sites with all coordinates at most
+two and nine other sites. Choose five or six of the first group and
+complete the packing from the second.
+
+\emph{Occupancies seven through nine.}
+Let $L_j$ be the minimum side for $j$ unit-separated points with no
+occupancy condition. The side of $\M$ gives $w\ge2L_j$ if $m_w(P)\ge j$.
+For $j=7,8,9$ the values are
 \[
- d_w(P)=\min_{\sigma,\pi}\ \max_i \big\|P_{\pi(i)}-\sigma((w/c)S_i)\big\|,\qquad
- S(w)=\max_{\substack{P\text{ a packing in }T_w\\ |P\cap M_w|\ge3}} d_w(P).
+ L_7=1+\sqrt3,\qquad L_8=1+\sqrt{33}/3,\qquad L_9=3
 \]
-Here $\sigma$ ranges over symmetries of $T_w$ and $\pi$ over bijections to the nine points. The dilation fixes the origin. The maximum exists by compactness. The feasible set contains the dilated extremizer and is a finite union of closed subsets of $T_w^9$. The objective is a finite minimum of continuous functions.
+by \cite[Table~1 and \S\S2.2--2.4]{melissen}.
+At $w=2L_j$ place an optimal $j$-point packing in $\M$ and add
+$9-j$ vertices of $\Tw$. Each such vertex has distance
+$\sqrt3\,w/4>1$ from $\M$. This attains the bound with exactly
+$j$ medial points.
+\end{proof}
 
-\phantomsection\hypertarget{theorem3}{}\pdfbookmark[2]{Theorem 3. Sharp asymptotic stability}{thm3}\textbf{Theorem 3 (sharp asymptotic stability).}
-For $c\le w\le3.303$, put $\eps=w-c$. Then
-\[
- \boxed{\quad 2\eps+3\eps^2\ \le\ S(c+\eps)\ \le\ 2\eps+54\eps^2.\quad}
-\]
-In particular $\displaystyle\lim_{\eps\downarrow0} S(c+\eps)/\eps=2$. For each $c<w\le3.303$, some packing has $d_w(P)>2(w-c)$.
+\section{Sharp asymptotic stability}\label{sec:stability}
 
+Fix $c\le w\le3.303$, put $\eps=w-c$, $\lambda=\eps/c$,
+and let $P$ have occupancy at least three. Use \Lem{boundary} and
+apply a symmetry so that the omitted labels are $2,5,8$.
+This is possible by \Thm{patterns}. Let $S_i$ be the sites of $P^*$
+in column $\kc$ of \Tab{witness}. The bijection $S_i\mapsto P_i$
+is now fixed. In particular it sends the three medial sites to the
+three medial points. All displacement estimates below concern the
+original points of $P$.
 
-\newpage
-\sect{8}{Proof of sharp asymptotic stability}
-We first choose a matching and control its error. Reference contacts then sharpen the bound for that matching. A family with a moving corner attains the leading coefficient.
-
-\shead{A preliminary bound with fixed labels}
-Let $c\le w\le3.303$, $\eps=w-c$ and $\lambda=\eps/c$. For a packing with at least three medial points, assign these points to medial kites first. Only $\kc$ in Theorem~2 uses all three medial labels. After a symmetry the omitted labels are $2,5,8$. Write $S_i$ for the point of column $\kc$ with label $i$.
-
-\textbf{Lemma 1.} With these labels, the original points satisfy
-\[
- R:=\max_i\norm{P_i-(1+\lambda)S_i}\le26\eps .
-\]
-In particular the matching sends the three medial points to the three medial reference sites.
-
-\textit{Proof.} Set $h=w/2$, $r=(w-1)/2$, $v=y_{12}$ and
+\begin{lemma}[Preliminary matching estimate]\label{lem:matching}
+The chosen correspondence satisfies
+\begin{equation}\label{eq:preliminary}
+ d_w(P)\le R:=\max_i\norm{P_i-(1+\lambda)S_i}\le26\eps .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $h=w/2$, $r=(w-1)/2$, $v=y_{12}$ and
 \[
  \eta=(w^2-3w-1)/4=\eps(w+c-3)/4\le .902\eps,\qquad 0\le\eta<.00021 .
 \]
-Temporarily move the corners to the vertices. The bounds in \Sec{4} apply throughout.
+Temporarily move the corners to the vertices. The bounds in \Tab{boxes} apply throughout.
 
-\shead{Medial points}
-Apply the comparison of \Sec{4.1} to both pairs as in \Sec{5}. The first quadratic gives $1\le(h-1)^2+(h-1)v+v^2$. The right side equals $1+\eta$ at $v=1/2$ and has derivative greater than one on $[.48,.56]$, hence $v\ge1/2-\eta$. The second quadratic $H$ equals $1+\eta$ at $(h,r)$ and has $H_x>0$, $-2<H_y<-1$ on the indicated box. Therefore $y_{10}\le r+\eta$.
+\emph{Medial points.}
+Apply \Lem{side} to both pairs as in \Prop{c}. The first quadratic gives
+$1\le(h-1)^2+(h-1)v+v^2$. The right side equals $1+\eta$ at $v=1/2$ and has derivative
+greater than one on $[.48,.56]$, hence $v\ge1/2-\eta$. The second quadratic
+$H=Q(x_{10}-1,y_{10}-w+1)$ equals $1+\eta$ at $(h,r)$ and has $H_x>0$, $-2<H_y<-1$ on
+the indicated box. Therefore $y_{10}\le r+\eta$.
 
-Write $X=(h-x_{10})+(x_{12}+v-h)$ and $Y=r+\eta-y_{10}$. Both are nonnegative. The actual difference $P_{10}-P_{12}$ has coordinates at least $.44,.58$. Increasing them by $X,Y$ yields $(v,r+\eta-v)$. Both partial derivatives of $Q$ exceed one during this increase, so
-\[
- 1+X+Y\le Q(v,r+\eta-v)
- \le Q(1/2-\eta,r-1/2+2\eta)
- =1+(3r-1/2)\eta+3\eta^2\le1+3\eta .
-\]
-The middle bound uses $2v-r-\eta<0$ up to $.56$. Thus $0\le h-x_{10}\le3\eta$ and $r-2\eta\le y_{10}\le r+\eta$. The distance to $(h,r)$ is at most $5\eta$.
+Write $X=(h-x_{10})+(x_{12}+v-h)$ and $Y=r+\eta-y_{10}$. Both are nonnegative. The
+actual difference $P_{10}-P_{12}$ has coordinates at least $.44,.58$. Increasing them by
+$X,Y$ yields $(v,r+\eta-v)$. Both partial derivatives of $Q$ exceed one during this
+increase, so
+\begin{equation}\label{eq:prelimq}
+\begin{aligned}
+ 1+X+Y &\le Q(v,r+\eta-v)\\
+ &\le Q(1/2-\eta,r-1/2+2\eta)\\
+ &=1+(3r-1/2)\eta+3\eta^2\le1+3\eta .
+\end{aligned}
+\end{equation}
+The middle bound uses $2v-r-\eta<0$ up to $.56$. In the last step $3r-1/2+3\eta<3$. Thus
+$0\le h-x_{10}\le3\eta$ and $r-2\eta\le y_{10}\le r+\eta$. The distance to $(h,r)$ is at
+most $5\eta$.
 
-\shead{Outer points and corners}
-As $x_{10}\le h$, $y_{10}\ge r-2\eta$ and $-2<H_y<-1$, we have $1\le H\le H(h,r-2\eta)\le1+5\eta$. In the comparison of \Sec{4.1} for $P_9$ use $(y,z)$ and put $\tau=w-1-y_9$, $s=z_9$. Then $\tau\ge .4s$. Integrating the two derivative bounds $F_r>.7$ and $F_s-.4F_r<-.42$ along the comparison path gives
+\emph{Outer points and corners.}
+As $x_{10}\le h$, $y_{10}\ge r-2\eta$ and $-2<H_y<-1$, we have $1\le H\le
+H(h,r-2\eta)\le1+5\eta$. In the comparison of \Lem{side} for $P_9$ use $(y,z)$ and put
+$\tau=w-1-y_9$, $s=z_9$. Then $\tau\ge .4s$. Applying \eqref{eq:gain} gives
 \[
  5\eta\ge H-|P_{10}-P_9|^2\ge .7(\tau-.4s)+.42s .
 \]
-This bounds both $.7\tau$ and $.42s$ by $5\eta$. Thus $|P_9-(1,w-1)|=\sqrt{Q(\tau,-s)}\le\max(\tau,s)\le12\eta$. Rotation gives these bounds for all six noncorner points.
+This bounds both $.7\tau$ and $.42s$ by $5\eta$. Thus
+$|P_9-(1,w-1)|=\sqrt{Q(\tau,-s)}\le\max(\tau,s)\le12\eta$. Rotation gives these bounds
+for all six noncorner points.
 
-Let $\rho$ be the original distance of a corner point from its vertex. Its outer neighbor lies within $12\eta$ of the comparison site one unit from that vertex. The sector estimate of \Sec{4} gives $(1-12\eta)^2\le1+\rho^2-\rho$. Since $\rho\le w/(2\sqrt3)<.955$, we obtain $\rho(1-\rho)\le24\eta$, first $\rho\le.12$ and then $\rho\le28\eta$. For $P_9$ and $P_{10}$ the comparison sites differ from the scaled sites by $(-\eps/c,\eps/c)$ and $(0,\eps/(2c))$. The other differences follow by rotation or vanish at the corners. Hence the chosen matching gives $R\le28\eta+\eps/c\le26\eps$. \hfill$\square$
+Let $\rho$ be the original distance of a corner point from its vertex. Its outer
+neighbor lies within $12\eta$ of the comparison site one unit from that vertex. The
+original corner point is at distance at least $1-12\eta$ from that site by the triangle
+inequality. Applying \eqref{eq:sector} to these two points gives
+$(1-12\eta)^2\le1+\rho^2-\rho$. Since $\rho\le w/(2\sqrt3)<.955$, we obtain
+$\rho(1-\rho)\le24\eta$, first $\rho\le24\eta/.045<.12$ and then
+$\rho\le24\eta/.88\le28\eta$. For $P_9$ and $P_{10}$ the comparison sites differ from
+the scaled sites by $(-\eps/c,\eps/c)$ and $(0,\eps/(2c))$. The other differences follow
+by rotation or vanish at the corners. Hence the chosen matching gives
+$R\le28\eta+\eps/c\le26\eps$.
+\end{proof}
 
-\newpage
-\sect{8.1}{Inequalities from the reference contacts}
-We now work with the original sites, including the three points in the corner kites. Throughout the remainder of the proof, set $h_0=c/2$ and $r_0=(c-1)/2$. The displacement norm is induced by the inner product
+\subsection{Inequalities from the reference contacts}\label{sec:contact}
+Put $h_0=c/2$ and $r_0=(c-1)/2$. The inner product corresponding
+to \eqref{eq:q} is
 \[
  \ip{(x,y)}{(u,v)}=xu+yv+(xv+yu)/2 .
 \]
-A contact means a pair of sites at distance one in $P^*$. The corresponding pair in $P$ may have any distance at least one.
+A contact is a pair at distance one in $P^*$. The corresponding
+points of $P$ may be farther apart.
 
-\begin{center}
+\begin{figure}[htbp]
+\centering
 \begin{minipage}[c]{.49\linewidth}
 \centering
 \begin{tikzpicture}[x={(1.98cm,0cm)},y={(.99cm,1.71473cm)},line join=round,
@@ -515,49 +992,80 @@ $i$ & Reference site $(x,y,z)$\\
 \bottomrule
 \end{tabular*}
 \end{minipage}
-\end{center}
-{\small\textbf{Figure 3.} The twelve unit contacts of $P^*$ are drawn with thick segments. The highlighted chain $3,11,9$ has two equal directed edges. Summing their inequalities eliminates the middle displacement. The dashed triangle is $M_c$.}
+\caption{The twelve contacts of $P^*$ and its coordinates.
+The two highlighted edges along $3,11,9$ have the same directed
+vector. The dashed triangle is $M_c$.}\label{fig:contacts}
+\end{figure}
 
-\shead{An exact inequality for the displacements}
-The case $\eps=0$ follows from Theorem~1. For $\eps>0$, write $D_i=P_i-(1+\lambda)S_i$ and put
-\[
-  Z_i=\frac{D_i}{\lambda+2R^2},\qquad R=\max_i\norm{D_i}.
-\]
-For a contact $e=S_j-S_i$ let $D=D_j-D_i$. Expanding $\norm{(1+\lambda)e+D}^2\ge1$ and using $\norm D\le2R$ gives
+For $\eps>0$ define
+\begin{equation}\label{eq:normalized}
+ D_i=P_i-(1+\lambda)S_i,\qquad
+ Z_i=\frac{D_i}{\lambda+2R^2}.
+\end{equation}
+In three coordinates both displacement vectors have coordinate
+sum zero.
+
+\begin{lemma}[Contact and wall inequalities]\label{lem:contact}
+For each contact $e=S_j-S_i$ we have
+\begin{equation}\label{eq:contact}
+ \ip e{Z_j-Z_i}\ge-1 .
+\end{equation}
+Whenever a coordinate of $S_i$ is zero, the corresponding coordinate
+of $Z_i$ is nonnegative. Whenever a medial site $S_i$ has a coordinate
+equal to $c/2$, the corresponding coordinate of $Z_i$ is nonpositive.
+\end{lemma}
+\begin{proof}
+Write $D=D_j-D_i$. Expanding
+$\norm{(1+\lambda)e+D}^2\ge1$ and using $\norm D\le2R$ gives
 \[
  \ip eD\ge-\frac{2\lambda+\lambda^2+\norm D^2}{2(1+\lambda)}
-            \ge-(\lambda+2R^2),\qquad
- \boxed{\ip e{Z_j-Z_i}\ge-1.} \tag{1}
+         \ge-(\lambda+2R^2).
 \]
-If a reference coordinate is zero, the corresponding displacement coordinate is nonnegative. For each medial reference coordinate equal to $c/2$, its displacement coordinate is nonpositive by Lemma~1. Both assertions hold because the reference sites and their bounding triangles dilate together. The third displacement coordinate is the negative sum of the first two.
+Division by the positive denominator in \eqref{eq:normalized} proves
+\eqref{eq:contact}. The containing triangle and its medial triangle
+dilate with the sites. By \eqref{eq:triangle}, the original points
+have nonnegative coordinates, and each matched medial point has
+coordinates at most $w/2$. This gives both wall inequalities.
+\end{proof}
 
-\shead{Cyclic symmetry}
-The rotation $(x,y,z)\mapsto(z,x,y)$ acts on the rows of the table by $(1\ 4\ 7)(3\ 6\ 9)(11\ 12\ 10)$. It sends a displacement $(x,y)$ to $J(x,y)=(-x-y,x)$, preserving $Q$. We may therefore repeat each bound in the two rotated frames. We assume no symmetry of $P$.
+The rotation $(x,y,z)\mapsto(z,x,y)$ permutes the reference labels by
+$(1\ 4\ 7)(3\ 6\ 9)(11\ 12\ 10)$. It sends a displacement $(x,y)$
+to $J(x,y)=(-x-y,x)$, preserving $Q$. A bound established in one
+frame therefore applies in the other two cyclic frames. We impose
+no symmetry on the perturbed packing.
 
-\newpage
-\sect{8.2}{The upper bound}
-\textbf{Lemma 2.} The wall inequalities and (1) imply $\max_i\norm{Z_i}\le2c$.
+\subsection{The upper bound}\label{sec:upper}
 
-\textit{Proof.} Put $k=c/4$, $\ell=(2c-3)/4$ and $\mu=(c-3)/4$. Then
+\begin{lemma}[Bound on the normalized displacements]\label{lem:linear}
+Every family of vectors satisfying the inequalities of \Lem{contact}
+has $\max_i\norm{Z_i}\le2c$.
+\end{lemma}
+\begin{proof}
+Put $k=c/4$, $\ell=(2c-3)/4$ and $\mu=(c-3)/4$. Then
 \[
  \ell(c-1)=2+\mu,\qquad k(c-1)=1+\ell,
 \]
 by $c^2=3c+1$. Primed variables describe distinct sites in rotated frames.
 
-\shead{Corner and outer sites}
+\emph{Corner and outer sites.}
 We write
 \[
  Z_1=(A,B),\qquad Z_3=(s,u-s/2),\qquad
  Z_9=J^2(s',u'-s'/2)=(u'-s'/2,-u'-s'/2).
 \]
-The walls give $A,B,s,s'\ge0$. Taking $e=S_3-S_1=(0,1)$ in (1) gives $A/2+B\le1+u$. Hence $u\ge-1$, and by rotation $u'\ge-1$.
+The walls give $A,B,s,s'\ge0$. Taking $e=S_3-S_1=(0,1)$ in \eqref{eq:contact} gives
+$A/2+B\le1+u$. Hence $u\ge-1$, and by rotation $u'\ge-1$.
 
-The vector $a_0=(1/2,h_0-1)$ equals both $S_{11}-S_3$ and $S_9-S_{11}$. It has norm one. Summing (1) along the highlighted chain in Figure~3 gives
-\[
+The vector $a_0=(1/2,h_0-1)$ equals both $S_{11}-S_3$ and $S_9-S_{11}$. It has norm one.
+Summing \eqref{eq:contact} along the highlighted chain in \Fig{contacts} gives
+\begin{equation}\label{eq:chain}
+ \begin{aligned}
  \ell u+3s/8=\ip{a_0}{Z_3}
- \le 2+\ip{a_0}{Z_9}
- =2-\mu u'-3(c-1)s'/8\le2+\mu-3(c-1)s'/8 .
-\]
+ &\le 2+\ip{a_0}{Z_9}\\
+ &=2-\mu u'-3(c-1)s'/8\\
+ &\le2+\mu-3(c-1)s'/8 .
+ \end{aligned}
+\end{equation}
 It follows that $u\le c-1$. Using $u\ge-1$ also gives $s'\le8(2+\mu+\ell)/(3(c-1))<3.5$.
 After rotation these bounds apply to every outer site. Hence
 \[
@@ -565,74 +1073,120 @@ After rotation these bounds apply to every outer site. Hence
  \norm{Z_1}\le A+B\le2(1+u)\le2c .
 \]
 
-\shead{Medial sites}
-Write $Z_{11}=(q+p/2,-p)$ and $Z_{10}=J^2(q'+p'/2,-p')=(-p',-q'+p'/2)$. The medial walls give $p,p'\ge0$. The first contact along $a_0$ gives
+\emph{Medial sites.}
+Write $Z_{11}=(q+p/2,-p)$ and $Z_{10}=J^2(q'+p'/2,-p')=(-p',-q'+p'/2)$. The medial walls
+give $p,p'\ge0$. The first contact along $a_0$ gives
 \[
  kq-3(c-2)p/8=\ip{a_0}{Z_{11}}\ge\ip{a_0}{Z_3}-1\ge-\ell-1 .
 \]
 Thus $q\ge-(c-1)+.59p$, since $3(c-2)/(8k)>.59$. Apply this bound also to $q'$.
 The contact $b_0=S_{10}-S_{11}=(r_0,-1/2)$ gives
-\[
- \ell q+3p/8=\ip{b_0}{Z_{11}}\le1+\ip{b_0}{Z_{10}}
- =1-\mu q'-3(c-1)p'/8\le1+\mu(c-1).
-\]
+\begin{align*}
+ \ell q+3p/8=\ip{b_0}{Z_{11}}&\le1+\ip{b_0}{Z_{10}}\\
+ &=1-\mu q'-3(c-1)p'/8\le1+\mu(c-1).
+\end{align*}
 Since $1+\mu(c-1)<\ell(c-1)$, we have $|q|\le c-1$. Substituting the lower bound on $q$ gives
 \[
  p\le \frac{1+(\ell+\mu)(c-1)}{.59\ell+3/8}<3.6,\qquad
  \norm{Z_{11}}^2=q^2+3p^2/4<16.
 \]
-Rotation now covers all nine sites, and $4<2c$. \hfill$\square$
+Rotation now covers all nine sites, and $4<2c$.
+\end{proof}
 
-\shead{Returning to the original displacements}
-Lemma~2 yields $R\le2c(\lambda+2R^2)=2\eps+4cR^2$. To isolate the small solution, suppose $R\le B\eps$ and $4(3.303)B(.000225)<1$. Since $\eps<.000225$,
+\begin{proposition}\label{prop:upper}
+The chosen matching satisfies $R\le2\eps+54\eps^2$.
+\end{proposition}
+\begin{proof}
+For $\eps=0$ use \eqref{eq:preliminary}. Otherwise
+\eqref{eq:normalized} and \Lem{linear} yield
+\begin{equation}\label{eq:small}
+ R\le2c(\lambda+2R^2)=2\eps+4cR^2 .
+\end{equation}
+The preliminary estimate selects the small branch of this quadratic
+inequality. Indeed, $\eps\le3.303-c<.000225$.
+If $R\le B\eps$ and $4(3.303)B(.000225)<1$, then
 \[
- R/\eps\le 2/(1-4cR)\le 2/\bigl(1-4(3.303)B(.000225)\bigr).
+ \frac R\eps\le \frac{2}{1-4cR}
+          \le\frac{2}{1-4(3.303)B(.000225)} .
 \]
-Starting with $B=26$ from Lemma~1 gives $R\le2.17\eps$. A second application gives $R\le2.014\eps$. Thus $d_w(P)\le R\le2\eps+54\eps^2$ since $4(3.303)(2.014)^2<54$.
+Using $B=26$ from \Lem{matching} gives $R\le2.17\eps$.
+Repeating with $B=2.17$ gives $R\le2.014\eps$.
+Now \eqref{eq:small} gives the result since
+$4(3.303)(2.014)^2<54$.
+\end{proof}
 
-\newpage
-\sect{8.3}{An extremal family to first order}
-We move one corner along a side, shift its nearest outer neighbor along the other side and adjust all three medial sites. This realizes the leading coefficient from Lemma~2.
+\subsection{An extremal family to first order}\label{sec:lower}
+To show that the first-order coefficient is sharp, we move one
+corner along a side, shift its nearest outer neighbor along the
+other side, and adjust the three medial sites.
 
-\shead{Construction}
+\begin{proposition}[Lower-bound construction]\label{prop:lower}
 For $w=c+\eps$ with $0\le\eps\le3.303-c$, set $H=w/2$ and
-\[
- A=2\eps+3\eps^2,\qquad U=r_0+3r_0\eps/c,\qquad V=1/2+(c-3/2)\eps/c .
-\]
-In the axial coordinates of \Sec{2} take the following nine sites.
-\begin{center}
-\renewcommand{\arraystretch}{1.18}
-\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lccc@{}}
-\toprule
-Group & First site & Second site & Third site\\
-\midrule
-Corners & $P_1=(A,0)$ & $P_4=(w,0)$ & $P_7=(0,w)$\\
-Outer & $P_3=(0,1+\eps)$ & $P_6=(w-1,0)$ & $P_9=(1,w-1)$\\
-Medial & $P_{10}=(H,U)$ & $P_{11}=(V,H)$ & $P_{12}=(U,1-V)$\\
-\bottomrule
-\end{tabular*}
-\end{center}
-All nine points lie in $T_w$. Indeed $U+1-V=H$, $1.15<U<1.153$ and $.5\le V<.501$. The third coordinates of the last three sites are $1-V,H-V,H$, respectively, so each of these sites belongs to $M_w$.
+\begin{equation}\label{eq:family}
+ A=2\eps+3\eps^2,\qquad U=r_0+3r_0\eps/c,\qquad
+ V=1/2+(c-3/2)\eps/c .
+\end{equation}
+The nine sites
+\begin{equation}\label{eq:sites}
+\begin{array}{lll}
+ P_1=(A,0),&P_4=(w,0),&P_7=(0,w),\\[2pt]
+ P_3=(0,1+\eps),&P_6=(w-1,0),&P_9=(1,w-1),\\[2pt]
+ P_{10}=(H,U),&P_{11}=(V,H),&P_{12}=(U,1-V)
+\end{array}
+\end{equation}
+form a packing $P$ with exactly three medial points and $d_w(P)=A$.
+\end{proposition}
 
-Put $m=\eps/c$. In order $3,6,9,10,11,12$, the displacements from the dilated reference sites are
-\[
- (0,(c-1)m),\quad (m,0),\quad (-m,m),\quad
- (0,(c-1)m),\quad ((c-2)m,0),\quad ((c-1)m,-(c-1)m).
-\]
-All six norms are at most $\eps$. The errors at sites 4 and 7 vanish, while $\norm{D_1}=A$.
+\begin{proof}
+\emph{Containment and the candidate matching.}
+The first six sites have nonnegative coordinates summing to $w$
+in the three-coordinate description, with one coordinate strictly
+greater than $H$ at each site. For the last three sites,
+$U+1-V=H$, $1.15<U<1.153$ and $.5\le V<.501$. Their third
+coordinates are $1-V,H-V,H$, respectively. Thus these three sites
+belong to $\M$ by \eqref{eq:triangle}.
 
-\shead{Verification of all distances}
-Write $g=\sqrt{13}$. Substitution in $Q$ gives twelve unit pairs at $\eps=0$. The other 24 have squared distance at least $(5+g)/4>2$. Dilation can only increase these distances, and $\sqrt2-2A>1$. For the contact involving the moving corner,
-\[
- Q(-A,1+\eps)-1=A^2-A(1+\eps)+2\eps+\eps^2=9\eps^3(1+\eps).
-\]
-For the other eleven contacts, $Q(P_j-P_i)-1=L\eps+B\eps^2$. Expanding gives
-\begin{center}
-\small
+For $m=\eps/c$ the displacements from the dilated reference sites are
+\begin{align*}
+ D_3&=(0,(c-1)m), &D_6&=(m,0), &D_9&=(-m,m),\\
+ D_{10}&=(0,(c-1)m), &D_{11}&=((c-2)m,0), &D_{12}&=((c-1)m,-(c-1)m).
+\end{align*}
+Their norms are at most $\eps$. Also $D_4=D_7=0$ and $D_1=(A,0)$,
+so this correspondence has cost $A$.
+
+\emph{Separation.}
+Put $g=\sqrt{13}$. At $\eps=0$ substitution in \eqref{eq:q}
+gives the twelve contacts of \Fig{contacts}. Each of the other
+24 squared distances is at least $(5+g)/4>2$. Dilation increases
+or preserves those distances. By the triangle inequality the new
+distances are at least $\sqrt2-2A>1$. For the contact at the moving
+corner we obtain
+\begin{equation}\label{eq:exceptional}
+ \begin{aligned}
+ Q(-A,1+\eps)-1
+ &=A^2-A(1+\eps)+2\eps+\eps^2\\
+ &=9\eps^3(1+\eps).
+ \end{aligned}
+\end{equation}
+For the other eleven contacts the squared gap has the form
+\begin{equation}\label{eq:gap}
+ Q(P_j-P_i)-1=L_{ij}\eps+B_{ij}\eps^2 .
+\end{equation}
+For example, $P_{11}-P_3=(1/2,h_0-1)+
+\eps((c-3/2)/c,-1/2)$. The two vectors on the right are
+orthogonal in the inner product of \Sec{contact}, so the linear
+term vanishes. Expanding the remaining pairs in the same way
+gives \Tab{gaps}. All coefficients are nonnegative, which accounts
+for every pair.
+
+\begin{table}[htbp]
+\caption{Coefficients in \eqref{eq:gap} for the eleven contacts
+other than $(1,3)$, with $g=\sqrt{13}$.}\label{tab:gaps}
+\centering\small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lcc@{}}
 \toprule
-Pairs & $L$ & $B$\\
+Pairs & $L_{ij}$ & $B_{ij}$\\
 \midrule
 $(4,6),(7,9)$ & $0$ & $0$\\
 $(3,11),(6,12),(9,10),(9,11),(10,11)$ & $0$ & $(33-9g)/2$\\
@@ -641,95 +1195,379 @@ $(6,10),(11,12)$ & $g/2$ & $(79-21g)/4$\\
 $(10,12)$ & $13(g-3)/4$ & $(235-63g)/4$\\
 \bottomrule
 \end{tabular*}
-\end{center}
-Every entry is nonnegative. This verifies all 36 separation inequalities.
+\end{table}
 
-\shead{Optimality of the matching}
-Each symmetry permutes the vertices, so every target contains the origin. Only $P_1$ lies within distance $A$ of the origin, as the other sites are at least $1-\eps>A$ away. Thus every matching costs at least $A$, and ours costs exactly $A$. Hence for $\eps>0$,
+\emph{Optimality of the matching.}
+Every symmetry permutes the three vertices, so every target set
+contains the origin. The point $P_1$ is at distance $A$ from it.
+Every other point is at distance at least $1-\eps>A$, since the
+corresponding reference point was at distance at least one and
+the displacement after dilation is at most $\eps$. Every bijection
+therefore costs at least $A$. The displayed correspondence attains
+this lower bound.
+\end{proof}
+
+\begin{proof}[Proof of \Thm{stability}]
+By \Prop{upper} the upper bound holds for a particular matching of
+every admissible packing. \Prop{lower} gives the lower bound even
+after minimization over all matchings and symmetries. Hence for
+$0<\eps\le3.303-c$,
 \[
- 2+3\eps\ \le\ S(c+\eps)/\eps\ \le\ 2+54\eps .
+ 2+3\eps\ \le\ \frac{S(c+\eps)}{\eps}\ \le\ 2+54\eps .
 \]
-Both sides tend to $2$. This proves Theorem~3. \hfill$\square$
+The left endpoint of this inequality exceeds two, and both bounds
+tend to two as $\eps\downarrow0$.
+\end{proof}
 
-\newpage
-\sect{9}{Related work and verification}
-\setlength{\parskip}{5.5pt}
-\newcommand{\relatedsub}[2]{\par\phantomsection\hypertarget{part-#1}{}\pdfbookmark[2]{#1\space #2}{sec#1}\smallskip{\large\color{ink}\bfseries\textcolor{tealref}{#1}\enspace #2\par}\nobreak}
-\relatedsub{9.1}{Packing thresholds and the role of medial occupancy}
-Melissen \cite[Sec.~2.4]{melissen} determines the optimal separation of nine points in a unit equilateral triangle. In our normalization the minimum side is $3$. Each equality configuration is obtained by deleting one site from the ten-site triangular array. In that array the three coordinates of \Sec{2} are nonnegative integers summing to $3$. Membership in $M_3$ requires each to be at most $3/2$, which leaves only $(1,1,1)$. Thus even before deletion only one site is medial. Since dilation preserves the medial count, the extremizer at $c$ cannot be obtained by dilating any of these nine-point configurations.
+\section{Discussion and further questions}\label{sec:discussion}
 
-Other packing questions vary the number or positions of the sites. Graham and Lubachevsky \cite{gl} study how the optimal separation changes when a point is added. Tedeschi \cite{tedeschi} studies thirteen points with a point prescribed at either of two locations. Here all nine points are free. At $a$ and $c$ the maximum medial count increases. At $b$ a new label set becomes possible while the maximum count stays at two. Thus $b$ can be detected by the classification in Theorem~2 even though it does not occur in the table of Theorem~1.
+\subsection{Triangular arrays and normalization}
+Write $N_m=(m+1)(m+2)/2$. The Erd\H{o}s--Oler problem asks whether $N_m-1$
+unit-separated points can fit in a triangle of side less than $m$. The archive of iimizu
+\cite{iimizu} presents a computer-assisted argument. Wang, Yue and Zeng \cite{wyz} give
+a different argument in the first version of their preprint, subsequently withdrawn with
+a notice citing the earlier archive. Ye \cite[Thm.~1]{ye} addresses the classification
+at side $m$. Our proofs use none of these recent claims.
 
-\shead{Triangular arrays with one site removed}
-Write $N_m=(m+1)(m+2)/2$. The Erd\H{o}s--Oler problem asks whether $N_m-1$ unit-separated points can fit in a triangle of side less than $m$. The archive of iimizu \cite{iimizu} presents a computer-assisted argument. Wang, Yue and Zeng \cite{wyz} give a different argument in the first version of their preprint, subsequently withdrawn with a notice citing the earlier archive. Ye \cite[Thm.~1]{ye} addresses the classification at side $m$. Our proofs use none of these recent claims.
+The research notes in \emph{Solved Conjectures} \cite{davis} give a local rigidity bound
+for a triangular array with one site removed. At fixed side $m$, sufficiently small
+displacements preserving separation and containment must vanish. The notes in
+\emph{Leaps in Bounds} \cite{munro} also treat nine centers at the ordinary threshold
+and use displacement estimates at other sizes. \Thm{stability} allows the side to
+increase above a threshold determined by the three medial points.
 
-The research notes in \emph{Solved Conjectures} \cite{davis} give a local rigidity bound for a triangular array with one site removed. At fixed side $m$, sufficiently small displacements preserving separation and containment must vanish. The notes in \emph{Leaps in Bounds} \cite{munro} also treat nine centers at the ordinary threshold and use displacement estimates at other sizes. Theorem~3 allows the side to increase above a threshold determined by the three medial points.
+The supplementary note on full triangular arrays in \cite{iimizu} considers a growing
+container. For $s\ge0$ and $(m+1)s$ sufficiently small, the note states that any $N_m$
+unit-separated points in a triangle of side $m+s$ can be matched, after contraction to
+side $m$, to the full array with maximum error at most $C(m+1)s$ for an absolute
+constant $C$. The neighboring full arrays have $N_2=6$ and $N_3=10$ sites. Our nine-site
+reference set is selected by the occupancy constraint, and \Thm{stability} gives the
+exact leading coefficient for this set.
 
-\shead{Stability as the triangle grows}
-The supplementary note on full triangular arrays in \cite{iimizu} considers a growing container. For $s\ge0$ and $(m+1)s$ sufficiently small, the note states that any $N_m$ unit-separated points in a triangle of side $m+s$ can be matched, after contraction to side $m$, to the full array with maximum error at most $C(m+1)s$ for an absolute constant $C$. The neighboring full arrays have $N_2=6$ and $N_3=10$ sites. Our nine-site reference set is selected by the occupancy constraint, and Theorem~3 gives the exact leading coefficient for this set.
-
-To compare the two conventions, contract $T_w$ to $T_c$. The separation lower bound becomes $1-\delta$, where $\delta=1-c/w$, and the matching error scales by $c/w$. For $w=c+\eps>c$,
+To compare the two conventions, contract $T_w$ to $T_c$. The separation lower bound
+becomes $1-\delta$, where $\delta=1-c/w$, and the matching error scales by $c/w$. For
+$w=c+\eps>c$,
 \[
   \frac{(c/w)S(w)}{\delta}=c\,\frac{S(c+\eps)}{\eps}
      \longrightarrow 2c=3+\sqrt{13}\qquad(\eps\downarrow0).
 \]
-The coefficient $2$ in Theorem~3 refers to the excess side length before contraction.
+The coefficient $2$ in \Thm{stability} refers to the excess side length before contraction.
 
-\newpage
-\relatedsub{9.2}{Contact inequalities and the sharp coefficient}
-In the reference packing $P^*$, sites $3,6,9$ form an equilateral triangle of side $2$, since $c^2-3c+3=4$. Sites $11,12,10$ are its edge midpoints. If the medial constraint is removed, a midpoint can move a small distance along the outward normal to its edge. This increases its distances to both endpoints and both other midpoints. All remaining pair constraints involving it have slack, and it lies strictly inside $T_c$. Thus the medial walls in \Sec{8.1} prevent motions that are possible even at fixed side.
+\subsection{Why the medial walls matter}
+In the reference packing $P^*$, sites $3,6,9$ form an equilateral triangle of side $2$,
+since $c^2-3c+3=4$. Sites $11,12,10$ are its edge midpoints. If the medial constraint is
+removed, a midpoint can move a small distance along the outward normal to its edge. This
+increases its distances to both endpoints and both other midpoints. All remaining pair
+constraints involving it have slack, and it lies strictly inside $T_c$. Thus the medial
+walls in \Sec{contact} prevent motions that are possible even at fixed side.
 
-\shead{Rigidity and quantitative stability}
-Connelly \cite[Thm.~5.2]{connelly} relates rigidity to infinitesimal rigidity for frameworks made of struts. Bezdek, Bezdek and Connelly \cite[Sec.~1.1]{bbc} study uniform stability under small finite rearrangements of a packing. Holmes-Cerfon, Theran and Gortler \cite{htg} give quantitative relations between framework motion and changes of edge lengths. In a different geometry, B\"or\"oczky and Glazyrin \cite[Thms.~3--4]{bg} give linear stability estimates for spherical codes in dimensions $8$ and $24$. In our setting, a pair in contact at $c$ may separate, and a medial point must remain in a moving subtriangle.
+Connelly \cite[Thm.~5.2]{connelly} relates rigidity to infinitesimal rigidity for
+frameworks made of struts. Bezdek, Bezdek and Connelly \cite[Sec.~1.1]{bbc} study
+uniform stability under small finite rearrangements of a packing. Holmes-Cerfon, Theran
+and Gortler \cite{htg} give quantitative relations between framework motion and changes
+of edge lengths. In a different geometry, B\"or\"oczky and Glazyrin
+\cite[Thms.~3--4]{bg} give linear stability estimates for spherical codes in dimensions
+$8$ and $24$. In our setting, a pair in contact at $c$ may separate, and a medial point
+must remain in a moving subtriangle.
 
-Stillinger and Salsburg \cite[Eq.~(11)]{ss} describe a limiting polytope of scaled displacements for compressed particle systems. Donev, Stillinger and Torquato \cite[Eq.~(1)]{dst} normalize the gaps in the linearized contact inequalities. Here the contacts give (1) in \Sec{8.1}. The outer and medial wall inequalities complete the linear system. Lemma~2 bounds the largest Euclidean norm of any one site's normalized displacement by $2c$. For the matching in \Sec{8.3}, the moving corner has the largest displacement, so $R=A$. Its normalized displacement has norm
+Stillinger and Salsburg \cite[Eq.~(11)]{ss} describe a limiting polytope of scaled
+displacements for compressed particle systems. Donev, Stillinger and Torquato
+\cite[Eq.~(1)]{dst} normalize the gaps in the linearized contact inequalities. Here the
+contacts give \eqref{eq:contact} in \Sec{contact}. The outer and medial wall
+inequalities complete the linear system. \Lem{linear} bounds the largest Euclidean norm
+of any one site's normalized displacement by $2c$. For the matching in \Sec{lower}, the
+moving corner has the largest displacement, so $R=A$. Its normalized displacement has
+norm
 \[
  \frac{A}{\lambda+2R^2}
  =\frac{2+3\eps}{1/c+2\eps(2+3\eps)^2}\longrightarrow 2c .
 \]
-Thus this family attains the bound in the limit. For a general account of how a local stability modulus can be expressed as the outer norm of a graphical derivative, see Dontchev and Rockafellar \cite[Cor.~4E.2]{dr}.
+Thus this family attains the bound in the limit. For a general account of how a local
+stability modulus can be expressed as the outer norm of a graphical derivative, see
+Dontchev and Rockafellar \cite[Cor.~4E.2]{dr}.
 
-For comparison, moving a single corner of $(w/c)P^*$ along a side by $\eps/c$ also gives a packing. Dilation supplies that much slack in every pair distance, and the vacated vertex forces $d_w(P)=\eps/c$. The larger first-order displacement in \Sec{8.3} is possible because the neighboring sites also move.
+For $0<\eps\le3.303-c$, moving a single corner of $(w/c)P^*$ along a side by $\eps/c$
+also gives a packing. Dilation supplies that much slack in every pair distance, and the
+vacated vertex forces $d_w(P)=\eps/c$. The larger first-order displacement in
+\Sec{lower} is possible because the neighboring sites also move.
 
-\relatedsub{9.3}{Reproducing the finite calculations}
-Graham's partition \cite[Fig.~4]{graham} gives the kite diameter bound in \Sec{2}. Nurmela and \"Osterg\aa rd \cite[Sec.~2]{no} use symmetry and vertex comparisons to eliminate tiles in square packings. Here the finite calculation localizes the sites. Sections~5 and~6 determine the transition values analytically.
+\subsection{The second-order term}
+The quadratic bounds in \Thm{stability} imply more than boundedness
+of the remainder once one uses the algebraic description of the
+configuration space.
 
-Run \texttt{python3 check.py} in the supplement to construct the kites and triple orbits, exclude 33 orbits, verify the localization bounds and check the constructions of \Sec{3} by exact polynomial arithmetic. The constructions establish existence. As a second check, \texttt{audit.cpp} tests all 220 triples at $339/100$ with free corners, using $N=768$ and $2Q=\sum_{i=1}^3(\Delta x_i)^2$. It excludes 175 triples, retains the same 45 and verifies all four sets of bounds. Both programs use convexity.
+\begin{corollary}\label{cor:second}
+There is a real number $\beta\in[3,54]$ such that
+\begin{equation}\label{eq:second}
+ S(c+\eps)=2\eps+\beta\eps^2+o(\eps^2)
+ \qquad(\eps\downarrow0).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Put $\delta_0=3.303-c$ and
+$F(\eps)=(S(c+\eps)-2\eps)/\eps^2$ on $(0,\delta_0]$.
+By \eqref{eq:main}, $3\le F\le54$. For any $q\in(3,54)$ consider
+\[
+ E_q=\{\eps\in(0,\delta_0]: F(\eps)>q\}.
+\]
+This set is the projection of a semialgebraic set. Indeed, we ask
+for nine ordered sites satisfying containment, separation and
+occupancy at least three at $w=c+\eps$. These are finite Boolean
+combinations of polynomial inequalities by \eqref{eq:triangle}
+and \eqref{eq:q}. For each of the finitely many choices of symmetry
+and bijection, require that at least one squared matching distance
+exceed $(2\eps+q\eps^2)^2$. The target coordinates are affine in
+$\eps$, and $2\eps+q\eps^2$ is positive. By
+\eqref{eq:matching}--\eqref{eq:modulus} this is precisely the
+existence condition for $\eps\in E_q$.
 
-The full suite includes the C++ check. Additional tests use exact arithmetic in $\mathbb Q(\sqrt{13})$ for the contact bounds and the family of \Sec{8.3}. The projection certificates are related to the rational combinations of contact inequalities in the 35-point calculation of \cite{iimizu}. A separate subdivision checks the initial matching with free corners. Section~8 gives the analytic stability proof.
+The Tarski--Seidenberg theorem \cite[Theorem~2.3]{coste} makes
+$E_q$ semialgebraic. A semialgebraic subset of the line is a finite
+union of intervals and points, as one sees by partitioning at the
+real zeros of the nonzero polynomials in its description. Thus
+membership in $E_q$ is constant on a sufficiently small right
+neighborhood of zero. If the lower and upper limits of $F$ differed,
+choosing $q$ strictly between them would contradict this fact.
+Their common value proves \eqref{eq:second}.
+\end{proof}
 
-{\small\textbf{Code availability.} The accompanying archive \texttt{Nine\_Points\_Source.zip} contains the LaTeX source, verification programs, exact certificates, expected outputs, checksums and instructions. From the extracted directory, run \mbox{\texttt{python3 verify.py}} with Python~3.10 or later and a C++17 compiler such as \texttt{g++}.}
+\subsection{Open questions}
+What is the exact value of $\beta$ in \eqref{eq:second}? A related
+finite-interval problem is to determine the least $K$ such that
+$S(c+\eps)\le K\eps$ for $0\le\eps\le\delta_0=3.303-c$.
+\Thm{stability} gives $2+3\delta_0\le K\le2+54\delta_0$.
+For the classification, how far beyond $3.39$ does the list in
+\Tab{orbits} remain complete?
 
-\newpage
-\relatedsub{9.4}{Open questions}
-How far beyond $3.39$ does the pattern list of Theorem~2 remain complete?
+\appendix
+\section{Exact arithmetic and verification}\label{app:verify}
 
-For $\delta_0=3.303-c$, let $K$ be the least constant for which $S(c+\eps)\le K\eps$ on $[0,\delta_0]$. Theorem~3 gives $2+3\delta_0\le K\le2+54\delta_0$. What is the exact value of $K$? Does the second-order quotient $(S(c+\eps)-2\eps)/\eps^2$ have a limit as $\eps\downarrow0$?
+\subsection{Integer subdivision}
+At depth limit $D$ work on the integer triangle of side
+$N=12\cdot2^D$. At level zero the vertices in
+Definition~\ref{def:kites} are integral multiples of $2^D$,
+so the successive midpoint subdivisions are exact. At physical side
+$W=p/q$ with $p,q$ positive integers, a vertex pair of difference
+$(u,v)$ passes the distance test precisely when
+\begin{equation}\label{eq:integer}
+ p^2 Q(u,v)\ge N^2q^2.
+\end{equation}
+This is \eqref{eq:q} scaled by $(W/N)^2$.
 
-\shead{Use of artificial intelligence}
-OpenAI's ChatGPT assisted with exploring configurations, developing proof arguments and the sharpness construction, writing and testing the verification programs, searching the literature, and drafting and revising the manuscript. The programs in \Sec{9.3} check the finite exclusions and specified algebraic and numerical claims. The geometric reductions and the deductions from these checks require the arguments in the text. The author is responsible for the mathematical claims, code and references.
+The primary calculation in \texttt{check.py} generates all triples,
+applies all six permutations to the kite vertex sets and takes the
+least triple in each orbit. For each unlisted representative the
+procedure \texttt{search} uses $W=339/100$ and $D=6$.
+For localization the inputs are those of \Tab{runs}.
+At fixed depth the procedure is as follows.
+\begin{enumerate}
+\item Put all used labels on a pending list. Remove its least label
+$j$ and form the union of the vertex sets of its cells.
+\item For every other label $i$, retain a cell exactly when at least
+one of its vertices and one vertex in the union for $j$ satisfy
+\eqref{eq:integer}. Return the depth if any domain becomes empty.
+Return every changed label to the pending list.
+\item Repeat until the list is empty. If the depth limit has yet
+to be reached, subdivide every noncorner cell, increase the depth
+by one and restart. Otherwise use \eqref{eq:outward} for each
+requested coordinate, including $z=N-x-y$ on the integer model.
+\end{enumerate}
+This order implements \Lem{sound}. A retained cell may be compatible
+with distinct partners for different labels. Survival by itself
+does not establish the existence of a packing.
 
-\small
-\phantomsection\pdfbookmark[1]{References}{bib}
-\renewcommand{\refname}{\normalsize\color{ink}References}
+\subsection{Algebraic witnesses}
+The four nonlattice columns of \Tab{witness} use rational polynomials
+in the side, with $t$ written as in the second part of \eqref{eq:t}.
+For a counterclockwise kite edge $(a_1,a_2)$ to $(b_1,b_2)$ on the
+side-$12$ model, the membership test for $(x,y)$ at side $w$ is
+\begin{equation}\label{eq:edge}
+ (b_1-a_1)(12y-a_2w)-(b_2-a_2)(12x-a_1w)\ge0.
+\end{equation}
+There are four tests per occupied kite. We reduce the left-hand
+side and each squared gap $Q(P_i-P_j)-1$ modulo the polynomial in
+\Tab{roots}. A zero remainder proves equality. For a nonzero
+remainder $\sum_j a_j X^j$ and positive isolating interval $[l,u]$,
+sum the lower and upper endpoints of
+$a_j[l^j,u^j]$, reversing the endpoints when $a_j<0$.
+The calculation checks the bracket signs and positivity of the
+derivative on the bracket. It stops if a nonzero remainder has
+an enclosure containing zero. At side $3$ the same tests are rational
+and all possible label choices are enumerated after each deletion.
+
+\begin{table}[htbp]
+\caption{Rational isolating intervals for the construction checks.
+The polynomial $f$ is defined in \eqref{eq:abc}.}\label{tab:roots}
+\centering\small
+\begin{tabular}{@{}clcc@{}}
+\toprule
+Root&Polynomial&Lower endpoint&Upper endpoint\\
+\midrule
+$a$&$3X^2-12X+8$&$3.15470053837925$&$3.15470053837926$\\
+$b$&$f(X)$&$3.28218333292741$&$3.28218333292742$\\
+$c$&$X^2-3X-1$&$3.30277563773199$&$3.30277563773200$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cross-checks and scope}
+The C++17 program \texttt{audit.cpp} uses three coordinates,
+$N=768$ and $2Q=\sum_{i=1}^3(\Delta x_i)^2$. It tests all 220
+triples separately, leaving corner points free. It excludes 175
+triples at $339/100$, retains the same 45 by name and verifies
+the four sets of coordinate bounds. Both implementations use
+\Lem{vertex}. The second counts the same triples without relying
+on the corner reduction or orbit enumeration. The rational checks
+in \texttt{check\_comparison.py} verify the six coordinate frames,
+derivative margins and constants in \Lem{matching}.
+
+Three further checks supplement the analytic stability argument.
+The first verifies all 36 squared gaps in \Sec{lower} using
+degree-four Bernstein coefficients on $[0,9/40000]$ over
+$\mathbb Q(\sqrt{13})$. Nonnegative coefficients suffice since the
+Bernstein basis is nonnegative on the interval.
+The second reconstructs nonnegative combinations of the twelve
+contact and twelve wall inequalities for all 54 signed coordinate
+bounds. This is related to the combinations used for 35 points
+in \cite{iimizu}. For a sum-zero triple the norm in \eqref{eq:q}
+is at most the largest absolute coordinate, since two coordinates
+have the same weak sign and the third balances them. The third
+check uses a separate subdivision with free corners for all
+$\binom{9}{3}=84$ choices of three omitted outer labels. These
+checks do not replace the arguments in \Sec{stability}.
+
+\section{Finite exclusion and localization data}\label{app:data}
+
+There are 43 orbits by Burnside's lemma. Each reflection fixes
+two labels and exchanges five pairs, hence fixes $2\cdot5=10$ triples.
+Each nonidentity rotation consists of four $3$-cycles, hence fixes
+four triples. The count is $(220+3\cdot10+2\cdot4)/6=43$.
+
+\Tab{excluded} accounts for 33 orbits and 175 triples.
+\Tab{runs} gives the localization data, with stability enclosures
+on $[c,3.303]$. \Tab{frames} gives the six applications of \Lem{side}.
+
+\begin{table}[!htbp]
+\caption{Excluded representatives at $W=339/100$. Each triple
+lists unused labels.}\label{tab:excluded}
+\centering\small
+\begin{tabular}{@{}cccl@{}}
+\toprule
+Depth & Orbits & Triples & Representatives\\
+\midrule
+2 & 1 & 1 & $\,(1,4,7)$\\
+\addlinespace[2pt]
+3 & 14 & 72 & $\,(1,2,4),\ (1,2,5),\ (1,2,6),\ (1,2,7)$\\
+ & & & $\,(1,2,9),\ (1,2,12),\ (1,4,8),\ (1,4,10)$\\
+ & & & $\,(1,4,12),\ (1,5,9),\ (1,5,10),\ (1,6,8)$\\
+ & & & $\,(1,6,12),\ (2,6,12)$\\
+\addlinespace[2pt]
+4 & 12 & 66 & $\,(1,2,3),\ (1,2,8),\ (1,2,10),\ (1,2,11)$\\
+ & & & $\,(1,5,6),\ (1,5,8),\ (1,5,11),\ (2,3,5)$\\
+ & & & $\,(2,3,6),\ (2,3,10),\ (2,3,11),\ (2,5,12)$\\
+\addlinespace[2pt]
+5 & 3 & 18 & $\,(1,5,12),\ (2,5,9),\ (2,9,10)$\\
+\addlinespace[2pt]
+6 & 3 & 18 & $\,(1,6,10),\ (1,6,11),\ (2,5,10)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Localization runs. Cell counts are ordered by increasing
+used label. A normalized corner contributes one cell.}\label{tab:runs}
+\centering\small
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccl@{}}
+\toprule
+Orbit&$L$&$W$&$D$&Surviving cells by label\\
+\midrule
+$\ka$&3.154&3.155&5&$1,65,1,102,1,1,3,2,2$\\
+$\kb$&3.2821&3.2822&6&$1,117,1,17,17,1,117,65,65$\\
+$\kc$&3.302&3.303&6&$1,5,1,5,1,5,4,4,4$\\
+$\kd$&3.302&3.303&6&$1,161,1,18,1,1074,5,5,13$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Coordinates for $R,P$ and the comparison site in \Lem{side}.}\label{tab:frames}
+\centering\small
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Orbit&Corner&Axes&$R$&$P$&$E$ in $(x,y)$\\
+\midrule
+$\ka$&7&$(y,x)$&$P_8$&$P_{11}$&$(0,w-1)$\\
+$\ka$&7&$(y,z)$&$P_9$&$P_{11}$&$(1,w-1)$\\
+$\kb$&4&$(x,y)$&$P_6$&$P_{12}$&$(w-1,0)$\\
+$\kb$&4&$(x,z)$&$P_5$&$P_{10}$&$(w-1,1)$\\
+$\kc,\kd$&4&$(x,y)$&$P_6$&$P_{12}$&$(w-1,0)$\\
+$\kc,\kd$&7&$(y,z)$&$P_9$&$P_{10}$&$(1,w-1)$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{samepage}
+\section*{Code and data availability}
+Version~1.1.0 revises the
+\href{https://github.com/yoursleeli-collab/nine-point-packing/releases/tag/v1.0.0}{original preprint (v1.0.0)}.
+The \LaTeX{} source, verification programs, exact certificates,
+expected outputs, checksums and instructions are available at
+\par\nobreak\smallskip
+\centerline{\url{https://github.com/yoursleeli-collab/nine-point-packing}.}
+\nobreak\smallskip\noindent
+From the repository root run \mbox{\texttt{python3 supplement/verify.py}},
+or \mbox{\texttt{python3 verify.py}} in the extracted
+\texttt{Nine\_Points\_Source.zip} archive. The suite requires Python~3.10
+or later and a C++17 compiler. No proof-assistant verification is claimed.
+
+\end{samepage}
+
+\section*{Use of artificial intelligence}
+OpenAI's ChatGPT assisted with exploring configurations,
+developing the proof arguments and the sharpness construction,
+writing and testing the verification programs, searching the
+literature, and drafting and revising the manuscript. This assistance
+included the argument for Corollary~\ref{cor:second}. The scope of
+the computational checks is described in \App{verify}.
+The author is responsible for the mathematical claims, code
+and references.
+
 \begin{thebibliography}{99}
-\setlength{\itemsep}{.8pt}\setlength{\parskip}{0pt}
-\bibitem{graham} R.~L. Graham, \href{https://doi.org/10.4153/CJM-1967-031-x}{On partitions of an equilateral triangle}, \emph{Canad. J. Math.} \textbf{19} (1967), 394--409.
-\bibitem{melissen} H.~(J.~B.~M.) Melissen, \href{https://doi.org/10.1080/00029890.1993.11990512}{Densest packings of congruent circles in an equilateral triangle}, \emph{Amer. Math. Monthly} \textbf{100} (1993), 916--925.
-\bibitem{gl} R.~L. Graham and B.~D. Lubachevsky, \href{https://doi.org/10.37236/1223}{Dense packings of equal disks in an equilateral triangle: From 22 to 34 and beyond}, \emph{Electron. J. Combin.} \textbf{2} (1995), A1.
-\bibitem{tedeschi} N.~Tedeschi, \href{https://doi.org/10.33697/ajur.2021.042}{On packing thirteen points in an equilateral triangle}, \emph{Amer. J. Undergrad. Res.} \textbf{18} (2021), no.~2, 3--12.
-\bibitem{iimizu} iimizu, \href{https://github.com/iimizu/ai-math-results/releases/tag/v0.3.0}{Erd\H{o}s--Oler triangle packing, all-orders proof candidate}, GitHub preprint and supplementary materials, release v0.3.0, 1 December 2026. See \href{https://github.com/iimizu/ai-math-results/commit/1328eed42a7743a66a6d5444a213bdd3a840ac8b\#diff-b2c823ae4ceedf4e20caff3a3a2f1abd16f67fbe2096b7e6295f3b25a6a5d252}{\texttt{full-triangle-stability\_ja.md}}, line 3, and \href{https://github.com/iimizu/ai-math-results/blob/v0.3.0/results/2026-12-01-erdos-oler/source/erdos-oler-work/35/PROOF_ja.md}{\texttt{35/PROOF\_ja.md}}, proof near the lattice.
-\bibitem{wyz} G.~Wang, J.~Yue and X.~Zeng, \href{https://arxiv.org/abs/2612.21789v1}{A proof of the Erd\H{o}s--Oler conjecture}, arXiv:2612.21789v1 (2026). \href{https://arxiv.org/abs/2612.21789v2}{Withdrawn in v2}.
-\bibitem{ye} Z.-N. Ye, \href{https://doi.org/10.5281/zenodo.25303249}{Equality in the Erd\H{o}s--Oler packing theorem}, Zenodo preprint, version 2, 17 December 2026.
-\bibitem{davis} C.~Davis and OpenAI Codex (curators), \href{https://itsdavis.com/solved-conjectures/docs/erdos-oler-research/}{Erd\H{o}s--Oler conjecture}, \emph{Solved Conjectures}, research notes, subsection on local rigidity after deleting any site, accessed 27 December 2026.
-\bibitem{munro} \emph{Leaps in Bounds}, \href{https://github.com/daniel-munro/leaps-in-bounds/blob/main/notes/circle-in-equilateral.md}{Packing unit circles in an equilateral triangle}, online notes, subsection on nine centers and a cycle of six cells, accessed 27 December 2026.
-\bibitem{connelly} R.~Connelly, \href{https://www.iri.upc.edu/people/ros/StructuralTopology/WholeIssues/st14-ocr.pdf\#page=48}{Rigid circle and sphere packings. Part I. Finite packings}, \emph{Structural Topology} \textbf{14} (1988), 43--60.
 \bibitem{bbc} A.~Bezdek, K.~Bezdek and R.~Connelly, \href{https://doi.org/10.1007/PL00009374}{Finite and uniform stability of sphere packings}, \emph{Discrete Comput. Geom.} \textbf{20} (1998), 111--130.
-\bibitem{htg} M.~Holmes-Cerfon, L.~Theran and S.~J. Gortler, \href{https://doi.org/10.1002/cpa.21971}{Almost-rigidity of frameworks}, \emph{Comm. Pure Appl. Math.} \textbf{74} (2021), 2185--2247.
+
 \bibitem{bg} K.~J. B\"or\"oczky and A.~Glazyrin, \href{https://doi.org/10.1007/s00605-024-02021-6}{Stability of optimal spherical codes}, \emph{Monatsh. Math.} \textbf{205} (2024), 455--475.
-\bibitem{ss} F.~H. Stillinger, Jr. and Z.~W. Salsburg, \href{https://doi.org/10.1007/BF01007250}{Limiting polytope geometry for rigid rods, disks, and spheres}, \emph{J. Stat. Phys.} \textbf{1} (1969), 179--225.
+
+\bibitem{connelly} R.~Connelly, \href{https://www.iri.upc.edu/people/ros/StructuralTopology/WholeIssues/st14-ocr.pdf\#page=48}{Rigid circle and sphere packings. Part I. Finite packings}, \emph{Structural Topology} \textbf{14} (1988), 43--60.
+
+\bibitem{coste} M.~Coste, \href{https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf}{\emph{An introduction to semialgebraic geometry}}, lecture notes, Institut de Recherche Math\'ematique de Rennes, 2002.
+
+\bibitem{davis} C.~Davis and OpenAI Codex (curators), \href{https://itsdavis.com/solved-conjectures/docs/erdos-oler-research/}{Erd\H{o}s--Oler conjecture}, \emph{Solved Conjectures}, research notes, subsection on local rigidity after deleting any site, accessed 27 December 2026.
+
 \bibitem{dst} A.~Donev, F.~H. Stillinger and S.~Torquato, \href{https://doi.org/10.1016/j.jcp.2006.12.013}{Calculating the free energy of nearly jammed hard-particle packings using molecular dynamics}, \emph{J. Comput. Phys.} \textbf{225} (2007), 509--527.
+
 \bibitem{dr} A.~L. Dontchev and R.~T. Rockafellar, \href{https://doi.org/10.1007/978-1-4939-1037-3}{\emph{Implicit Functions and Solution Mappings: A View from Variational Analysis}}, 2nd ed., Springer, New York, 2014.
+
+\bibitem{graham} R.~L. Graham, \href{https://doi.org/10.4153/CJM-1967-031-x}{On partitions of an equilateral triangle}, \emph{Canad. J. Math.} \textbf{19} (1967), 394--409.
+
+\bibitem{gl} R.~L. Graham and B.~D. Lubachevsky, \href{https://doi.org/10.37236/1223}{Dense packings of equal disks in an equilateral triangle: From 22 to 34 and beyond}, \emph{Electron. J. Combin.} \textbf{2} (1995), A1.
+
+\bibitem{htg} M.~Holmes-Cerfon, L.~Theran and S.~J. Gortler, \href{https://doi.org/10.1002/cpa.21971}{Almost-rigidity of frameworks}, \emph{Comm. Pure Appl. Math.} \textbf{74} (2021), 2185--2247.
+
+\bibitem{iimizu} iimizu, \href{https://github.com/iimizu/ai-math-results/releases/tag/v0.3.0}{Erd\H{o}s--Oler triangle packing, all-orders proof candidate}, GitHub preprint and supplementary materials, release v0.3.0, 1 December 2026. See \href{https://github.com/iimizu/ai-math-results/commit/1328eed42a7743a66a6d5444a213bdd3a840ac8b\#diff-b2c823ae4ceedf4e20caff3a3a2f1abd16f67fbe2096b7e6295f3b25a6a5d252}{\texttt{full-triangle-stability\_ja.md}}, line 3, and \href{https://github.com/iimizu/ai-math-results/blob/v0.3.0/results/2026-12-01-erdos-oler/source/erdos-oler-work/35/PROOF_ja.md}{\texttt{35/PROOF\_ja.md}}, proof near the lattice.
+
+\bibitem{munro} \emph{Leaps in Bounds}, \href{https://github.com/daniel-munro/leaps-in-bounds/blob/main/notes/circle-in-equilateral.md}{Packing unit circles in an equilateral triangle}, online notes, subsection on nine centers and a cycle of six cells, accessed 27 December 2026.
+
+\bibitem{melissen} H.~(J.~B.~M.) Melissen, \href{https://doi.org/10.1080/00029890.1993.11990512}{Densest packings of congruent circles in an equilateral triangle}, \emph{Amer. Math. Monthly} \textbf{100} (1993), 916--925.
+
 \bibitem{no} K.~J. Nurmela and P.~R.~J. \"Osterg\aa rd, \href{https://doi.org/10.1007/PL00009472}{More optimal packings of equal circles in a square}, \emph{Discrete Comput. Geom.} \textbf{22} (1999), 439--457.
+
+\bibitem{ss} F.~H. Stillinger, Jr. and Z.~W. Salsburg, \href{https://doi.org/10.1007/BF01007250}{Limiting polytope geometry for rigid rods, disks, and spheres}, \emph{J. Stat. Phys.} \textbf{1} (1969), 179--225.
+
+\bibitem{tedeschi} N.~Tedeschi, \href{https://doi.org/10.33697/ajur.2021.042}{On packing thirteen points in an equilateral triangle}, \emph{Amer. J. Undergrad. Res.} \textbf{18} (2021), no.~2, 3--12.
+
+\bibitem{wyz} G.~Wang, J.~Yue and X.~Zeng, \href{https://arxiv.org/abs/2612.21789v1}{A proof of the Erd\H{o}s--Oler conjecture}, arXiv:2612.21789v1 (2026). \href{https://arxiv.org/abs/2612.21789v2}{Withdrawn in v2}.
+
+\bibitem{ye} Z.-N. Ye, \href{https://doi.org/10.5281/zenodo.25303249}{Equality in the Erd\H{o}s--Oler packing theorem}, Zenodo preprint, version 2, 17 December 2026.
 \end{thebibliography}
 \end{document}
